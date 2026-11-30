@@ -1,12 +1,12 @@
 import {
   BRAND_TRANSITIONS,
-  IBrand,
-  TBrandStatus,
+  BrandProps,
+  BrandStatus,
 } from "@/domain/types/brand.types";
-import { AggregateRoot } from "@/common/lib/aggregate-root";
+import { AggregateRoot } from "@/domain/shared/aggregate-root";
 
 export class BrandEntity extends AggregateRoot<
-  TBrandStatus,
+  BrandStatus,
   typeof BRAND_TRANSITIONS
 > {
   public name: string;
@@ -15,7 +15,7 @@ export class BrandEntity extends AggregateRoot<
 
   constructor(params: {
     id: string;
-    data: IBrand;
+    data: BrandProps;
     createdAt: Date;
     updatedAt: Date;
   }) {

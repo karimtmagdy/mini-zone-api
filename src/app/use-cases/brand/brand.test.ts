@@ -1,7 +1,7 @@
 
 import { describe, it, expect, vi } from "vitest";
 import { CreateBrandUC } from "./brand.uc";
-import type { IBrandImpl } from "@/domain/interfaces/brand.repo.impl";
+import type { BrandRepository } from "@/app/brand/brand.repository";
 import type { BrandEntity } from "@/domain/entities/brand.entity";
 
 describe("CreateBrandUC", () => {
@@ -14,7 +14,7 @@ describe("CreateBrandUC", () => {
     const repo = {
       findByName: vi.fn().mockResolvedValue(null),
       create: vi.fn().mockResolvedValue(brand),
-    } as unknown as IBrandImpl;
+    } as unknown as BrandRepository;
 
     const useCase = new CreateBrandUC(repo);
 
@@ -38,7 +38,7 @@ describe("CreateBrandUC", () => {
     const repo = {
       findByName: vi.fn().mockResolvedValue(existingBrand),
       create: vi.fn(),
-    } as unknown as IBrandImpl;
+    } as unknown as BrandRepository;
 
     const useCase = new CreateBrandUC(repo);
 

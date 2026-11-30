@@ -1,8 +1,6 @@
 import { z } from "zod/v4";
-import { BRAND_STATUS, IBrand } from "@/domain/types/brand.types";
+import { BRAND_STATUS } from "@/domain/types/brand.types";
 import { SLUG } from "@/common/zod-default";
-
-type Omitted = z.ZodType<Partial<Omit<IBrand, "isArchived">>>;
 
 export const CoreBrand = z.object({
   name: z
@@ -17,7 +15,7 @@ export const CoreBrand = z.object({
   products: z.number().int().nonnegative(),
   isArchived: z.boolean().default(false),
   archivedAt: z.date().nullable(),
-}) satisfies Omitted;
+});
 
 export const createBrand = CoreBrand.pick({
   name: true,
@@ -28,6 +26,7 @@ export const updateBrand = CoreBrand.pick({
   name: true,
   status: true,
 }).partial();
+
 export const updateBrandStatus = CoreBrand.pick({ status: true });
 export const BrandStatusEnum = z.enum(BRAND_STATUS, {
   error: "Invalid status value",
@@ -39,5 +38,5 @@ export type TUpdateBrandStatusEX = z.infer<typeof updateBrandStatus>;
 export type TBrandStatusEnum = z.infer<typeof BrandStatusEnum>;
 /** Raw form values (what the user types). */
 export type TBrandDTO = z.input<typeof createBrand>;
-/** Validated/transformed payload that flows into the use case. */
+/** Validated payload passed from the HTTP layer to the use case. */
 export type TBrandEX = z.output<typeof createBrand>;

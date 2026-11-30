@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { CTErr } from "@/common/lib/catch-error";
-import { BrandMapper } from "@/app/mapping/brand.mapper";
+import { BrandPresenter } from "@/presentation/presenters/brand.presenter";
 import { brandRepo } from "@/infra/repo/brand.repo";
 import {
   ArchiveBrandUC,
@@ -43,7 +43,7 @@ export class BrandController {
       res.status(200).json({
         status: "success",
         meta: result.meta,
-        data: result.data.map((e) => BrandMapper.toRoute(e)),
+        data: result.data.map(BrandPresenter.toResponse),
       });
     },
   );
@@ -55,7 +55,7 @@ export class BrandController {
       res.status(201).json({
         status: "success",
         message: "brand has been created",
-        data: BrandMapper.toRoute(result),
+        data: BrandPresenter.toResponse(result),
       });
     },
   );
@@ -65,7 +65,7 @@ export class BrandController {
     const result = await this.getByIdUC.execute(brandId);
     res.status(200).json({
       status: "success",
-      data: BrandMapper.toRoute(result),
+      data: BrandPresenter.toResponse(result),
     });
   });
 
@@ -83,7 +83,7 @@ export class BrandController {
       res.status(200).json({
         status: "success",
         message: "brand has been updated",
-        data: BrandMapper.toRoute(result),
+        data: BrandPresenter.toResponse(result),
       });
     },
   );
@@ -94,7 +94,7 @@ export class BrandController {
     res.status(200).json({
       status: "success",
       message: "brand has been moved to archived",
-      data: BrandMapper.toRoute(result),
+      data: BrandPresenter.toResponse(result),
     });
   });
 
@@ -104,7 +104,7 @@ export class BrandController {
     res.status(200).json({
       status: "success",
       message: "brand has been restored (unarchived)",
-      data: BrandMapper.toRoute(result),
+      data: BrandPresenter.toResponse(result),
     });
   });
 
@@ -122,7 +122,7 @@ export class BrandController {
       res.status(200).json({
         status: "success",
         message: `brand status has been updated to ${validated.status}`,
-        data: BrandMapper.toRoute(result),
+        data: BrandPresenter.toResponse(result),
       });
     },
   );
@@ -133,7 +133,7 @@ export class BrandController {
     res.status(200).json({
       status: "success",
       message: "brand has been deleted permanently",
-      data: BrandMapper.toRoute(result),
+      data: BrandPresenter.toResponse(result),
     });
   });
 }

@@ -1,19 +1,15 @@
-import { IBrandImpl } from "@/domain/interfaces/brand.repo.impl";
-import { BrandDoc } from "@/domain/dto/brand.dto";
-import { BrandMapper } from "@/app/mapping/brand.mapper";
+import { BrandRepository, CreateBrandInput, UpdateBrandInput } from "@/app/brand/brand.repository";
+import { BrandDocument } from "@/infra/db/brand.types";
+import { BrandMapper } from "@/infra/mappers/brand.mapper";
 import { BrandEntity } from "@/domain/entities/brand.entity";
 import { brandDB } from "@/infra/db/brand.db";
-import {
-  TCreateBrandEX,
-  TUpdateBrandEX,
-} from "@/presentation/validator/brand.zod";
 import { PaginatedResult, QueryResult } from "@/types";
 import { Model, SortOrder } from "mongoose";
 
-export class BrandImpl implements IBrandImpl {
-  constructor(private readonly db: Model<BrandDoc>) {}
+export class BrandRepo implements BrandRepository {
+  constructor(private readonly db: Model<BrandDocument>) {}
 
-  async create(item: TCreateBrandEX): Promise<BrandEntity> {
+  async create(item: CreateBrandInput): Promise<BrandEntity> {
     const doc = await this.db.create(item);
     return BrandMapper.toDomain(doc.toObject());
   }
@@ -31,7 +27,7 @@ export class BrandImpl implements IBrandImpl {
   }
 
   async exists(id: string): Promise<boolean> {
-    const exists = await this.db.exists({ _id: id }).lean<BrandDoc>();
+    const exists = await this.db.exists({ _id: id });
     return exists !== null;
   }
 
@@ -43,7 +39,7 @@ export class BrandImpl implements IBrandImpl {
     return result.modifiedCount > 0;
   }
 
-  async update(id: string, item: TUpdateBrandEX): Promise<BrandEntity | null> {
+  async update(id: string, item: UpdateBrandInput): Promise<BrandEntity | null> {
     const doc = await this.db.findByIdAndUpdate(id, item, { new: true });
     if (!doc) return null;
     return BrandMapper.toDomain(doc.toObject());
@@ -124,23 +120,18 @@ export class BrandImpl implements IBrandImpl {
         .sort(sort)
         .skip(skip)
         .limit(limit)
-        .lean()
+        .lean<BrandDocument[]>()
         .exec(),
     ]);
 
     const pages = Math.ceil(total / limit);
-    const data = docs.map((d) => BrandMapper.toDomain(d));
+    const data = docs.map((doc) => BrandMapper.toDomain(doc));
 
     return {
       data,
-      meta: {
-        total,
-        limit,
-        pages,
-        page,
-      },
+      meta: { total, limit, pages, page },
     };
   }
 }
 
-export const brandRepo = new BrandImpl(brandDB);
+export const brandRepo = new BrandRepo(brandDB);

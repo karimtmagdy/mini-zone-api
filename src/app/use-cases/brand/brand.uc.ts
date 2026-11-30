@@ -1,20 +1,19 @@
 import { BrandEntity } from "@/domain/entities/brand.entity";
 import { AppError, ErrorCode } from "@/common/api/api-error";
 import {
-  TCreateBrandEX,
-  TUpdateBrandEX,
-  TUpdateBrandStatusEX,
-} from "@/presentation/validator/brand.zod";
+  BrandRepository,
+  CreateBrandInput,
+  UpdateBrandInput,
+} from "@/app/brand/brand.repository";
 import { PaginatedResult, QueryResult } from "@/types";
 import { UseCase } from "@/common/use-case";
-import { IBrandImpl } from "@/domain/interfaces/brand.repo.impl";
 
-export class CreateBrandUC extends UseCase<TCreateBrandEX, BrandEntity> {
-  constructor(private readonly repo: IBrandImpl) {
+export class CreateBrandUC extends UseCase<CreateBrandInput, BrandEntity> {
+  constructor(private readonly repo: BrandRepository) {
     super();
   }
 
-  async execute(input: TCreateBrandEX): Promise<BrandEntity> {
+  async execute(input: CreateBrandInput): Promise<BrandEntity> {
     const existing = await this.repo.findByName(input.name);
     if (existing) {
       throw new AppError(
@@ -23,13 +22,12 @@ export class CreateBrandUC extends UseCase<TCreateBrandEX, BrandEntity> {
         ErrorCode.CONFLICT,
       );
     }
-    const entity = await this.repo.create(input);
-    return entity;
+    return this.repo.create(input);
   }
 }
 
 export class GetBrandByIdUC extends UseCase<string, BrandEntity> {
-  constructor(private readonly repo: IBrandImpl) {
+  constructor(private readonly repo: BrandRepository) {
     super();
   }
 
@@ -43,16 +41,16 @@ export class GetBrandByIdUC extends UseCase<string, BrandEntity> {
 }
 
 export class UpdateBrandUC extends UseCase<
-  { id: string; data: TUpdateBrandEX },
+  { id: string; data: UpdateBrandInput },
   BrandEntity
 > {
-  constructor(private readonly repo: IBrandImpl) {
+  constructor(private readonly repo: BrandRepository) {
     super();
   }
 
   async execute(input: {
     id: string;
-    data: TUpdateBrandEX;
+    data: UpdateBrandInput;
   }): Promise<BrandEntity> {
     const exists = await this.repo.exists(input.id);
     if (!exists) {
@@ -77,7 +75,7 @@ export class UpdateBrandUC extends UseCase<
 }
 
 export class DeleteBrandUC extends UseCase<string, BrandEntity> {
-  constructor(private readonly repo: IBrandImpl) {
+  constructor(private readonly repo: BrandRepository) {
     super();
   }
 
@@ -91,7 +89,7 @@ export class DeleteBrandUC extends UseCase<string, BrandEntity> {
 }
 
 export class ArchiveBrandUC extends UseCase<string, BrandEntity> {
-  constructor(private readonly repo: IBrandImpl) {
+  constructor(private readonly repo: BrandRepository) {
     super();
   }
 
@@ -112,7 +110,7 @@ export class ArchiveBrandUC extends UseCase<string, BrandEntity> {
 }
 
 export class RestoreBrandUC extends UseCase<string, BrandEntity> {
-  constructor(private readonly repo: IBrandImpl) {
+  constructor(private readonly repo: BrandRepository) {
     super();
   }
 
@@ -133,16 +131,16 @@ export class RestoreBrandUC extends UseCase<string, BrandEntity> {
 }
 
 export class UpdateBrandStatusUC extends UseCase<
-  { id: string; data: TUpdateBrandStatusEX },
+  { id: string; data: UpdateBrandInput },
   BrandEntity
 > {
-  constructor(private readonly repo: IBrandImpl) {
+  constructor(private readonly repo: BrandRepository) {
     super();
   }
 
   async execute(input: {
     id: string;
-    data: TUpdateBrandStatusEX;
+    data: UpdateBrandInput;
   }): Promise<BrandEntity> {
     const exists = await this.repo.exists(input.id);
     if (!exists) {
@@ -164,7 +162,7 @@ export class ListBrandsUC extends UseCase<
   Partial<QueryResult>,
   PaginatedResult<BrandEntity>
 > {
-  constructor(private readonly repo: IBrandImpl) {
+  constructor(private readonly repo: BrandRepository) {
     super();
   }
 
