@@ -5,4 +5,3 @@ node_modules
 !.env.example
 dist/
 coverage/
-/src/app/use-cases/brand/brand.test.ts
