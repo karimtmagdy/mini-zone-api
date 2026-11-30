@@ -1,5 +1,5 @@
 import { CookieOptions } from "express";
-import { SESSION_TTL_MS } from "@/domain/types/session.types";
+import { SESSION_TTL_MS } from "@/app/atom/session.types";
 
 /** httpOnly cookie holding the opaque server-side session id. */
 export const SID_COOKIE = "sid";

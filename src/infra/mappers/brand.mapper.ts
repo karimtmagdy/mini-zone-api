@@ -1,6 +1,9 @@
 import { BrandEntity } from "@/domain/entities/brand.entity";
-import { BrandProps } from "@/domain/types/brand.types";
-import { BrandDocument, BrandPersistenceData } from "@/infra/db/brand.types";
+import {
+  BrandDocument,
+  BrandPersistenceData,
+  BrandProps,
+} from "@/domain/types/brand.types";
 
 export class BrandMapper {
   static toDomain(doc: BrandDocument): BrandEntity {

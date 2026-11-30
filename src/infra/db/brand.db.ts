@@ -1,6 +1,5 @@
 import { Schema, model } from "mongoose";
-import { BRAND_STATUS } from "@/domain/types/brand.types";
-import { BrandDocument } from "@/infra/db/brand.types";
+import { BRAND_STATUS, BrandDocument } from "@/domain/types/brand.types";
 import { applySlugify } from "@/common/plugin/plugin-slugify";
 import { applyVirtual } from "@/common/plugin/plugin-virtual";
 import { slugField } from "@/infra/db/fields/slug.field";

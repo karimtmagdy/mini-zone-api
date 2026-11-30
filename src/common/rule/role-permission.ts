@@ -1,10 +1,10 @@
-import { EmpJobRole, EMP_ROLE } from "@/domain/types/employee.types";
+import { EmpJobRole, EMP_ROLE } from "@/app/atom/employee.types";
 import {
   TPermission,
   TUserRole,
   USER_PERMISSION,
   USER_ROLE,
-} from "@/domain/types/user.types";
+} from "@/app/atom/user.types";
 
 const ALL_PERMISSIONS: TPermission[] = [...USER_PERMISSION];
 

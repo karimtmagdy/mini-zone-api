@@ -13,13 +13,13 @@ import {
   UpdateBrandUC,
 } from "@/app/use-cases/brand/brand.uc";
 import {
-  TCreateBrandEX,
-  TUpdateBrandEX,
-  TUpdateBrandStatusEX,
+  CreateBrandInput,
+  UpdateBrandInput,
+  UpdateBrandStatusEX,
   createBrand,
   updateBrand,
   updateBrandStatus,
-} from "@/presentation/validator/brand.zod";
+} from "@/presentation/validator/brand.v";
 import { QueryResult } from "@/types";
 
 export class BrandController {
@@ -49,7 +49,7 @@ export class BrandController {
   );
 
   create = CTErr(
-    async (req: Request<unknown, unknown, TCreateBrandEX>, res: Response) => {
+    async (req: Request<unknown, unknown, CreateBrandInput>, res: Response) => {
       const validated = createBrand.parse(req.body);
       const result = await this.createUC.execute(validated);
       res.status(201).json({
@@ -71,7 +71,7 @@ export class BrandController {
 
   update = CTErr(
     async (
-      req: Request<{ brandId: string }, unknown, TUpdateBrandEX>,
+      req: Request<{ brandId: string }, unknown, UpdateBrandInput>,
       res: Response,
     ) => {
       const { brandId } = req.params;
@@ -110,7 +110,7 @@ export class BrandController {
 
   updateStatus = CTErr(
     async (
-      req: Request<{ brandId: string }, unknown, TUpdateBrandStatusEX>,
+      req: Request<{ brandId: string }, unknown, UpdateBrandStatusEX>,
       res: Response,
     ) => {
       const { brandId } = req.params;

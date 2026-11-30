@@ -1,6 +1,6 @@
 import { NextFunction, Request, RequestHandler, Response } from "express";
 import { AppError } from "../api/api-error";
-import { TUserRole } from "@/domain/types/user.types";
+import { TUserRole } from "@/app/atom/user.types";
 
 export const authorizeRoles = (
   ...allowedRoles: TUserRole[]

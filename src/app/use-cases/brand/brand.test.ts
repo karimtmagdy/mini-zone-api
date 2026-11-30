@@ -1,7 +1,7 @@
 
 import { describe, it, expect, vi } from "vitest";
 import { CreateBrandUC } from "./brand.uc";
-import type { BrandRepository } from "@/app/brand/brand.repository";
+import type { BrandRepository } from "@/app/rules/brand.impl";
 import type { BrandEntity } from "@/domain/entities/brand.entity";
 
 describe("CreateBrandUC", () => {

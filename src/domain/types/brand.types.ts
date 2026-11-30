@@ -1,3 +1,6 @@
+import { Types } from "mongoose";
+import { getStatus } from "@/common/generator/transitions";
+
 export const BRAND_TRANSITIONS = {
   active: ["inactive", "archive"],
   inactive: ["active", "archive"],
@@ -6,7 +9,7 @@ export const BRAND_TRANSITIONS = {
 
 export type BrandStatus = keyof typeof BRAND_TRANSITIONS;
 
-export const BRAND_STATUS = Object.keys(BRAND_TRANSITIONS) as BrandStatus[];
+export const BRAND_STATUS = getStatus(BRAND_TRANSITIONS);
 
 export interface BrandFields {
   name: string;
@@ -19,3 +22,17 @@ export interface BrandProps extends BrandFields {
   isArchived: boolean;
   archivedAt: Date | null;
 }
+
+export interface BrandDocument extends BrandFields {
+  readonly _id: Types.ObjectId;
+  status: BrandStatus;
+  isArchived: boolean;
+  archivedAt: Date | null;
+  readonly createdAt: Date;
+  readonly updatedAt: Date;
+}
+
+export type BrandPersistenceData = Pick<
+  BrandDocument,
+  "name" | "status" | "isArchived" | "archivedAt"
+>;

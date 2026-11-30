@@ -1,12 +1,16 @@
-import { BrandRepository, CreateBrandInput, UpdateBrandInput } from "@/app/brand/brand.repository";
-import { BrandDocument } from "@/infra/db/brand.types";
+import { Model, SortOrder } from "mongoose";
+import { BrandImplement } from "@/app/rules/brand.impl";
+import { BrandDocument } from "@/domain/types/brand.types";
 import { BrandMapper } from "@/infra/mappers/brand.mapper";
 import { BrandEntity } from "@/domain/entities/brand.entity";
 import { brandDB } from "@/infra/db/brand.db";
 import { PaginatedResult, QueryResult } from "@/types";
-import { Model, SortOrder } from "mongoose";
+import {
+  CreateBrandInput,
+  UpdateBrandInput,
+} from "@/presentation/validator/brand.v";
 
-export class BrandRepo implements BrandRepository {
+export class BrandRepo implements BrandImplement {
   constructor(private readonly db: Model<BrandDocument>) {}
 
   async create(item: CreateBrandInput): Promise<BrandEntity> {
@@ -39,7 +43,10 @@ export class BrandRepo implements BrandRepository {
     return result.modifiedCount > 0;
   }
 
-  async update(id: string, item: UpdateBrandInput): Promise<BrandEntity | null> {
+  async update(
+    id: string,
+    item: UpdateBrandInput,
+  ): Promise<BrandEntity | null> {
     const doc = await this.db.findByIdAndUpdate(id, item, { new: true });
     if (!doc) return null;
     return BrandMapper.toDomain(doc.toObject());

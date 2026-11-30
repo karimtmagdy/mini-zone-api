@@ -1,6 +1,6 @@
 import { NextFunction, Request, RequestHandler, Response } from "express";
 import { AppError } from "../api/api-error";
-import { TPermission } from "@/domain/types/user.types";
+import { TPermission } from "@/app/atom/user.types";
 
 export const requirePermission = (permission: TPermission): RequestHandler => {
   return (req: Request, _: Response, next: NextFunction) => {

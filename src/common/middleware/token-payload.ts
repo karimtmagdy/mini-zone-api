@@ -1,4 +1,4 @@
-import { TPermission, TUserRole } from "@/domain/types/user.types";
+import { TPermission, TUserRole } from "@/app/atom/user.types";
 
 export interface AccessTokenPayload {
   sub: string;

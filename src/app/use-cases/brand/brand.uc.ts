@@ -1,15 +1,15 @@
 import { BrandEntity } from "@/domain/entities/brand.entity";
 import { AppError, ErrorCode } from "@/common/api/api-error";
-import {
-  BrandRepository,
-  CreateBrandInput,
-  UpdateBrandInput,
-} from "@/app/brand/brand.repository";
+import { BrandImplement } from "@/app/rules/brand.impl";
 import { PaginatedResult, QueryResult } from "@/types";
 import { UseCase } from "@/common/use-case";
+import {
+  CreateBrandInput,
+  UpdateBrandInput,
+} from "@/presentation/validator/brand.v";
 
 export class CreateBrandUC extends UseCase<CreateBrandInput, BrandEntity> {
-  constructor(private readonly repo: BrandRepository) {
+  constructor(private readonly repo: BrandImplement) {
     super();
   }
 
@@ -27,7 +27,7 @@ export class CreateBrandUC extends UseCase<CreateBrandInput, BrandEntity> {
 }
 
 export class GetBrandByIdUC extends UseCase<string, BrandEntity> {
-  constructor(private readonly repo: BrandRepository) {
+  constructor(private readonly repo: BrandImplement) {
     super();
   }
 
@@ -44,7 +44,7 @@ export class UpdateBrandUC extends UseCase<
   { id: string; data: UpdateBrandInput },
   BrandEntity
 > {
-  constructor(private readonly repo: BrandRepository) {
+  constructor(private readonly repo: BrandImplement) {
     super();
   }
 
@@ -75,7 +75,7 @@ export class UpdateBrandUC extends UseCase<
 }
 
 export class DeleteBrandUC extends UseCase<string, BrandEntity> {
-  constructor(private readonly repo: BrandRepository) {
+  constructor(private readonly repo: BrandImplement) {
     super();
   }
 
@@ -89,7 +89,7 @@ export class DeleteBrandUC extends UseCase<string, BrandEntity> {
 }
 
 export class ArchiveBrandUC extends UseCase<string, BrandEntity> {
-  constructor(private readonly repo: BrandRepository) {
+  constructor(private readonly repo: BrandImplement) {
     super();
   }
 
@@ -110,7 +110,7 @@ export class ArchiveBrandUC extends UseCase<string, BrandEntity> {
 }
 
 export class RestoreBrandUC extends UseCase<string, BrandEntity> {
-  constructor(private readonly repo: BrandRepository) {
+  constructor(private readonly repo: BrandImplement) {
     super();
   }
 
@@ -134,7 +134,7 @@ export class UpdateBrandStatusUC extends UseCase<
   { id: string; data: UpdateBrandInput },
   BrandEntity
 > {
-  constructor(private readonly repo: BrandRepository) {
+  constructor(private readonly repo: BrandImplement) {
     super();
   }
 
@@ -162,7 +162,7 @@ export class ListBrandsUC extends UseCase<
   Partial<QueryResult>,
   PaginatedResult<BrandEntity>
 > {
-  constructor(private readonly repo: BrandRepository) {
+  constructor(private readonly repo: BrandImplement) {
     super();
   }
 
