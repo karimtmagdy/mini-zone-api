@@ -21,9 +21,9 @@
 
 All routes are prefixed with `/api/v1`. The API is built with Express + TypeScript and uses Zod for request validation.
 
-| Resource   | Base Path          |
-|------------|--------------------|
-| Brands     | `/api/v1/brands`   |
+| Resource   | Base Path            |
+| ---------- | -------------------- |
+| Brands     | `/api/v1/brands`     |
 | Categories | `/api/v1/categories` |
 
 ---
@@ -31,6 +31,7 @@ All routes are prefixed with `/api/v1`. The API is built with Express + TypeScri
 ## Response Format
 
 ### Success — List
+
 ```json
 {
   "status": "success",
@@ -38,23 +39,24 @@ All routes are prefixed with `/api/v1`. The API is built with Express + TypeScri
     "total": 20,
     "page": 1,
     "limit": 10,
-    "totalPages": 2
+    "pages": 2
   },
-  "data": [ ]
+  "data": []
 }
 ```
 
 ### Success — Single / Mutation
+
 ```json
 {
-  "code": 200,
   "status": "success",
   "message": "...",
-  "data": { }
+  "data": {}
 }
 ```
 
 ### Brand / Category Object Shape
+
 ```json
 {
   "id": "string",
@@ -75,32 +77,35 @@ All routes are prefixed with `/api/v1`. The API is built with Express + TypeScri
 
 Applies to all `GET /` (list) endpoints.
 
-| Parameter | Type     | Description                        | Example         |
-|-----------|----------|------------------------------------|-----------------|
-| `page`    | `number` | Page number (default: `1`)         | `?page=2`       |
-| `limit`   | `number` | Items per page (default: `10`)     | `?limit=20`     |
-| `search`  | `string` | Search by name                     | `?search=nike`  |
-| `status`  | `string` | Filter by status                   | `?status=active`|
-| `sort`    | `string` | Sort field                         | `?sort=name`    |
-| `order`   | `string` | Sort direction `asc` / `desc`      | `?order=asc`    |
+| Parameter | Type     | Description                    | Example          |
+| --------- | -------- | ------------------------------ | ---------------- |
+| `page`    | `number` | Page number (default: `1`)     | `?page=2`        |
+| `limit`   | `number` | Items per page (default: `10`) | `?limit=20`      |
+| `search`  | `string` | Search by name                 | `?search=nike`   |
+| `status`  | `string` | Filter by status               | `?status=active` |
+| `sort`    | `string` | Sort field                     | `?sort=name`     |
+| `order`   | `string` | Sort direction `asc` / `desc`  | `?order=asc`     |
 
 ---
 
 ## Brands
 
 ### `GET /api/v1/brands`
+
 Retrieve a paginated list of brands.
 
 **Request**
+
 ```http
 GET /api/v1/brands?page=1&limit=10&status=active
 ```
 
 **Response `200`**
+
 ```json
 {
   "status": "success",
-  "meta": { "total": 5, "page": 1, "limit": 10, "totalPages": 1 },
+  "meta": { "total": 5, "page": 1, "limit": 10, "pages": 1 },
   "data": [
     {
       "id": "brand_id",
@@ -118,12 +123,13 @@ GET /api/v1/brands?page=1&limit=10&status=active
 ---
 
 ### `POST /api/v1/brands`
+
 Create a new brand.
 
 **Request Body**
 
 | Field    | Type     | Required | Description                                        |
-|----------|----------|----------|----------------------------------------------------|
+| -------- | -------- | -------- | -------------------------------------------------- |
 | `name`   | `string` | Yes      | 2–30 characters                                    |
 | `status` | `string` | No       | `"active"` or `"inactive"` (default: `"inactive"`) |
 
@@ -135,35 +141,38 @@ Create a new brand.
 ```
 
 **Response `201`**
+
 ```json
 {
-  "code": 201,
   "status": "success",
   "message": "brand has been created",
-  "data": { }
+  "data": {}
 }
 ```
 
 ---
 
 ### `GET /api/v1/brands/:brandId`
+
 Get a single brand by ID.
 
 **Response `200`**
+
 ```json
 {
-  "code": 200,
   "status": "success",
-  "data": { }
+  "data": {}
 }
 ```
 
 ---
 
 ### `PATCH /api/v1/brands/:brandId`
+
 Update brand name and/or status. All fields are optional.
 
 **Request Body**
+
 ```json
 {
   "name": "Adidas",
@@ -172,69 +181,73 @@ Update brand name and/or status. All fields are optional.
 ```
 
 **Response `200`**
+
 ```json
 {
-  "code": 200,
   "status": "success",
   "message": "brand has been updated",
-  "data": { }
+  "data": {}
 }
 ```
 
 ---
 
 ### `DELETE /api/v1/brands/:brandId`
+
 Permanently delete a brand.
 
 **Response `200`**
+
 ```json
 {
-  "code": 200,
   "status": "success",
   "message": "brand has been deleted permanently",
-  "data": { }
+  "data": {}
 }
 ```
 
 ---
 
 ### `PATCH /api/v1/brands/archive/:brandId`
+
 Move a brand to the archive.
 
 **Response `200`**
+
 ```json
 {
-  "code": 200,
   "status": "success",
   "message": "brand has been moved to archived",
-  "data": { }
+  "data": {}
 }
 ```
 
 ---
 
 ### `PATCH /api/v1/brands/restore/:brandId`
+
 Restore a brand from the archive.
 
 **Response `200`**
+
 ```json
 {
-  "code": 200,
   "status": "success",
   "message": "brand has been restored (unarchived)",
-  "data": { }
+  "data": {}
 }
 ```
 
 ---
 
 ### `PATCH /api/v1/brands/status/:brandId`
+
 Update only the status of a brand.
 
 **Request Body**
 
-| Field    | Type     | Required | Description                                           |
-|----------|----------|----------|-------------------------------------------------------|
+| Field    | Type     | Required | Description                               |
+| -------- | -------- | -------- | ----------------------------------------- |
 | `status` | `string` | Yes      | `"active"` or `"inactive"` or `"archive"` |
 
 ```json
@@ -244,12 +257,12 @@ Update only the status of a brand.
 ```
 
 **Response `200`**
+
 ```json
 {
-  "code": 200,
   "status": "success",
   "message": "brand status has been updated to active",
-  "data": { }
+  "data": {}
 }
 ```
 
@@ -258,18 +271,21 @@ Update only the status of a brand.
 ## Categories
 
 ### `GET /api/v1/categories`
+
 Retrieve a paginated list of categories.
 
 **Request**
+
 ```http
 GET /api/v1/categories?page=1&limit=10
 ```
 
 **Response `200`**
+
 ```json
 {
   "status": "success",
-  "meta": { "total": 8, "page": 1, "limit": 10, "totalPages": 1 },
+  "meta": { "total": 8, "page": 1, "limit": 10, "pages": 1 },
   "data": [
     {
       "id": "category_id",
@@ -287,12 +303,13 @@ GET /api/v1/categories?page=1&limit=10
 ---
 
 ### `POST /api/v1/categories`
+
 Create a new category.
 
 **Request Body**
 
 | Field    | Type     | Required | Description                                        |
-|----------|----------|----------|----------------------------------------------------|
+| -------- | -------- | -------- | -------------------------------------------------- |
 | `name`   | `string` | Yes      | 3–30 characters                                    |
 | `status` | `string` | No       | `"active"` or `"inactive"` (default: `"inactive"`) |
 
@@ -304,35 +321,38 @@ Create a new category.
 ```
 
 **Response `201`**
+
 ```json
 {
-  "code": 201,
   "status": "success",
   "message": "category has been created",
-  "data": { }
+  "data": {}
 }
 ```
 
 ---
 
 ### `GET /api/v1/categories/:categoryId`
+
 Get a single category by ID.
 
 **Response `200`**
+
 ```json
 {
-  "code": 200,
   "status": "success",
-  "data": { }
+  "data": {}
 }
 ```
 
 ---
 
 ### `PATCH /api/v1/categories/:categoryId`
+
 Update category name and/or status. All fields are optional.
 
 **Request Body**
+
 ```json
 {
   "name": "Clothing",
@@ -341,69 +361,73 @@ Update category name and/or status. All fields are optional.
 ```
 
 **Response `200`**
+
 ```json
 {
-  "code": 200,
   "status": "success",
   "message": "category has been updated",
-  "data": { }
+  "data": {}
 }
 ```
 
 ---
 
 ### `DELETE /api/v1/categories/:categoryId`
+
 Permanently delete a category.
 
 **Response `200`**
+
 ```json
 {
-  "code": 200,
   "status": "success",
   "message": "category has been deleted permanently",
-  "data": { }
+  "data": {}
 }
 ```
 
 ---
 
 ### `PATCH /api/v1/categories/archive/:categoryId`
+
 Move a category to the archive.
 
 **Response `200`**
+
 ```json
 {
-  "code": 200,
   "status": "success",
   "message": "category has been moved to archived",
-  "data": { }
+  "data": {}
 }
 ```
 
 ---
 
 ### `PATCH /api/v1/categories/restore/:categoryId`
+
 Restore a category from the archive.
 
 **Response `200`**
+
 ```json
 {
-  "code": 200,
   "status": "success",
   "message": "category has been restored (unarchived)",
-  "data": { }
+  "data": {}
 }
 ```
 
 ---
 
 ### `PATCH /api/v1/categories/status/:categoryId`
+
 Update only the status of a category.
 
 **Request Body**
 
-| Field    | Type     | Required | Description                                              |
-|----------|----------|----------|----------------------------------------------------------|
+| Field    | Type     | Required | Description                               |
+| -------- | -------- | -------- | ----------------------------------------- |
 | `status` | `string` | Yes      | `"active"` or `"inactive"` or `"archive"` |
 
 ```json
@@ -413,12 +437,12 @@ Update only the status of a category.
 ```
 
 **Response `200`**
+
 ```json
 {
-  "code": 200,
   "status": "success",
   "message": "category status has been updated to inactive",
-  "data": { }
+  "data": {}
 }
 ```
 
@@ -437,7 +461,7 @@ archive  ──► active  (only exit from archive)
 ```
 
 | Current Status | Allowed Next Status   |
-|----------------|-----------------------|
+| -------------- | --------------------- |
 | `active`       | `inactive`, `archive` |
 | `inactive`     | `active`, `archive`   |
 | `archive`      | `active`              |
@@ -449,64 +473,74 @@ archive  ──► active  (only exit from archive)
 ## Error Handling
 
 ### Common Error Response Shape
+
 ```json
 {
-  "code": 400,
   "status": "error",
   "message": "Validation failed",
-  "errors": [ ]
+  "errors": []
 }
 ```
 
 ### HTTP Status Codes
 
-| Code  | Meaning                           |
-|-------|-----------------------------------|
-| `200` | OK — request succeeded            |
-| `201` | Created — resource created        |
-| `400` | Bad Request — validation failed   |
-| `404` | Not Found — resource not found    |
-| `500` | Internal Server Error             |
+| Code  | Meaning                         |
+| ----- | ------------------------------- |
+| `200` | OK — request succeeded          |
+| `201` | Created — resource created      |
+| `400` | Bad Request — validation failed |
+| `404` | Not Found — resource not found  |
+| `500` | Internal Server Error           |
 
 ---
 
 ## Quick Code Examples (fetch)
 
 ### List all brands
+
 ```js
-const res = await fetch('http://localhost:8000/api/v1/brands?page=1&limit=10');
+const res = await fetch("http://localhost:8000/api/v1/brands?page=1&limit=10");
 const data = await res.json();
 console.log(data.data); // array of brands
 ```
 
 ### Create a category
+
 ```js
-const res = await fetch('http://localhost:8000/api/v1/categories', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ name: 'Electronics', status: 'active' }),
+const res = await fetch("http://localhost:8000/api/v1/categories", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ name: "Electronics", status: "active" }),
 });
 const data = await res.json();
 console.log(data.data); // newly created category
 ```
 
 ### Update brand status
+
 ```js
-const brandId = 'your-brand-id';
-const res = await fetch(`http://localhost:8000/api/v1/brands/status/${brandId}`, {
-  method: 'PATCH',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ status: 'active' }),
-});
+const brandId = "your-brand-id";
+const res = await fetch(
+  `http://localhost:8000/api/v1/brands/status/${brandId}`,
+  {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ status: "active" }),
+  },
+);
 const data = await res.json();
 ```
 
 ### Archive a category
+
 ```js
-const categoryId = 'your-category-id';
-const res = await fetch(`http://localhost:8000/api/v1/categories/archive/${categoryId}`, {
-  method: 'PATCH',
-  headers: { 'Content-Type': 'application/json' },
-});
+const categoryId = "your-category-id";
+const res = await fetch(
+  `http://localhost:8000/api/v1/categories/archive/${categoryId}`,
+  {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+  },
+);
 const data = await res.json();
 ```
