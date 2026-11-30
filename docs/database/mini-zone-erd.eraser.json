@@ -1,0 +1,1683 @@
+{
+  "title": "Mini Zone API — ERD: current Mongoose (develop) + planned design",
+  "stylePacks": {
+    "Embedded": {
+      "extends": "DatabaseTable",
+      "styles": {
+        "borderStyle": "dashed",
+        "titleBgColor": "#eef3fb",
+        "borderColor": "#5b9bd5"
+      }
+    },
+    "Planned": {
+      "extends": "DatabaseTable",
+      "styles": {
+        "borderStyle": "dashed",
+        "borderColor": "#8e6cc9",
+        "titleBgColor": "#f1ebfa"
+      }
+    },
+    "PlannedEmbedded": {
+      "extends": "DatabaseTable",
+      "styles": {
+        "borderStyle": "dotted",
+        "borderColor": "#8e6cc9",
+        "titleBgColor": "#faf7fd"
+      }
+    },
+    "PlannedRef": {
+      "extends": "DatabaseRelationship",
+      "styles": {
+        "lineStyle": "dashed",
+        "color": "#8e6cc9"
+      }
+    }
+  },
+  "elements": [
+    {
+      "tag": "DatabaseRelationship",
+      "from": "inventory",
+      "to": "product",
+      "lineStyle": "dashed",
+      "color": "#8e6cc9",
+      "fromField": "productId",
+      "toField": "_id",
+      "relType": "many-to-one",
+      "stylePack": "PlannedRef",
+      "id": "p_inv_prod",
+      "x": 1105,
+      "y": 1597,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          28,
+          0
+        ],
+        [
+          28,
+          -220
+        ],
+        [
+          -573,
+          -220
+        ],
+        [
+          -573,
+          -655
+        ],
+        [
+          -563,
+          -655
+        ]
+      ]
+    },
+    {
+      "borderColor": "#5b9bd5",
+      "borderStyle": "dashed",
+      "tag": "DatabaseTable",
+      "label": "Product.variants[] — LEGACY/current, pending alignment",
+      "icon": "layers",
+      "fields": [
+        {
+          "name": "price",
+          "type": "Number",
+          "meta": "required"
+        },
+        {
+          "name": "finalPrice",
+          "type": "Number"
+        },
+        {
+          "name": "stock",
+          "type": "Number"
+        },
+        {
+          "name": "colors",
+          "type": "[{name, hex}]",
+          "meta": "embedded"
+        },
+        {
+          "name": "highlights",
+          "type": "String[]"
+        },
+        {
+          "name": "specification",
+          "type": "[groups/items]",
+          "meta": "embedded"
+        },
+        {
+          "name": "status",
+          "type": "String"
+        },
+        {
+          "name": "createdAt / updatedAt",
+          "type": "timestamps"
+        }
+      ],
+      "titleBgColor": "#eef3fb",
+      "stylePack": "Embedded",
+      "id": "pvariant",
+      "x": 948,
+      "y": 883,
+      "width": 525,
+      "height": 344,
+      "containerId": "productDoc"
+    },
+    {
+      "tag": "DatabaseTable",
+      "label": "Session",
+      "icon": "key",
+      "fields": [
+        {
+          "name": "_id",
+          "type": "ObjectId",
+          "meta": "PK"
+        },
+        {
+          "name": "userId",
+          "type": "ObjectId",
+          "meta": "FK → User, required"
+        },
+        {
+          "name": "sessionHash",
+          "type": "String",
+          "meta": "unique"
+        },
+        {
+          "name": "expiresAt",
+          "type": "Date",
+          "meta": "TTL index"
+        },
+        {
+          "name": "revokedAt",
+          "type": "Date"
+        },
+        {
+          "name": "replacedByHash",
+          "type": "String"
+        },
+        {
+          "name": "userAgent",
+          "type": "String"
+        },
+        {
+          "name": "ip",
+          "type": "String"
+        },
+        {
+          "name": "createdAt / updatedAt",
+          "type": "timestamps"
+        }
+      ],
+      "id": "session",
+      "x": 900,
+      "y": 25,
+      "width": 301,
+      "height": 382
+    },
+    {
+      "tag": "DatabaseRelationship",
+      "from": "inventory",
+      "to": "variant",
+      "lineStyle": "dashed",
+      "color": "#8e6cc9",
+      "fromField": "variantId",
+      "toField": "_id",
+      "relType": "many-to-one",
+      "stylePack": "PlannedRef",
+      "id": "p_inv_var",
+      "x": 1105,
+      "y": 1635,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          169,
+          0
+        ],
+        [
+          169,
+          -743
+        ],
+        [
+          338,
+          -743
+        ]
+      ]
+    },
+    {
+      "title": {
+        "text": "Orders module (proposed) — SalesOrder + PurchaseOrder",
+        "icon": "receipt"
+      },
+      "color": "#8e6cc9",
+      "borderWidth": 0.5714285714285714,
+      "tag": "Group",
+      "id": "ordersModule",
+      "x": 30,
+      "y": 2090,
+      "width": 1790,
+      "height": 470,
+      "containerId": "plannedZone"
+    },
+    {
+      "tag": "DatabaseRelationship",
+      "from": "so",
+      "to": "user",
+      "lineStyle": "dashed",
+      "color": "#8e6cc9",
+      "fromField": "userId",
+      "toField": "_id",
+      "relType": "many-to-one",
+      "stylePack": "PlannedRef",
+      "id": "p_so_user",
+      "x": 1000,
+      "y": 2285,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -84,
+          0
+        ],
+        [
+          -84,
+          -223
+        ],
+        [
+          -530,
+          -223
+        ],
+        [
+          -530,
+          -1488
+        ],
+        [
+          -677,
+          -1488
+        ],
+        [
+          -677,
+          -2163
+        ],
+        [
+          -713,
+          -2163
+        ]
+      ]
+    },
+    {
+      "borderColor": "#8e6cc9",
+      "borderStyle": "dashed",
+      "tag": "DatabaseTable",
+      "label": "InventoryMovement (proposed)",
+      "icon": "arrow-left-right",
+      "fields": [
+        {
+          "name": "_id",
+          "type": "ObjectId",
+          "meta": "PK"
+        },
+        {
+          "name": "inventoryId",
+          "type": "ObjectId",
+          "meta": "FK → Inventory"
+        },
+        {
+          "name": "productId",
+          "type": "ObjectId",
+          "meta": "FK → Product"
+        },
+        {
+          "name": "variantId",
+          "type": "ObjectId",
+          "meta": "FK → Variant"
+        },
+        {
+          "name": "warehouseId",
+          "type": "ObjectId",
+          "meta": "FK → Warehouse"
+        },
+        {
+          "name": "fromWarehouseId",
+          "type": "ObjectId",
+          "meta": "FK → Warehouse (transfer source)"
+        },
+        {
+          "name": "toWarehouseId",
+          "type": "ObjectId",
+          "meta": "FK → Warehouse (transfer dest.)"
+        },
+        {
+          "name": "type",
+          "type": "enum",
+          "meta": "stock-in|stock-out|adjustment|transfer|reservation|release"
+        },
+        {
+          "name": "quantity",
+          "type": "Number"
+        },
+        {
+          "name": "referenceType / referenceId",
+          "type": "String / ObjectId"
+        },
+        {
+          "name": "createdBy",
+          "type": "ObjectId",
+          "meta": "FK → User"
+        },
+        {
+          "name": "note",
+          "type": "String"
+        },
+        {
+          "name": "createdAt / updatedAt",
+          "type": "timestamps"
+        }
+      ],
+      "titleBgColor": "#f1ebfa",
+      "stylePack": "Planned",
+      "id": "movement",
+      "x": 1140,
+      "y": 1500,
+      "width": 556,
+      "height": 534,
+      "containerId": "plannedZone"
+    },
+    {
+      "tag": "DatabaseRelationship",
+      "from": "inventory",
+      "to": "warehouse",
+      "lineStyle": "dashed",
+      "color": "#8e6cc9",
+      "fromField": "warehouseId",
+      "toField": "_id",
+      "relType": "many-to-one",
+      "stylePack": "PlannedRef",
+      "id": "p_inv_wh",
+      "x": 520,
+      "y": 1673,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -83,
+          0
+        ],
+        [
+          -83,
+          -114
+        ],
+        [
+          -203,
+          -114
+        ]
+      ]
+    },
+    {
+      "borderColor": "#8e6cc9",
+      "borderStyle": "dashed",
+      "tag": "DatabaseTable",
+      "label": "PurchaseOrder (proposed) — supplier: Supplier",
+      "icon": "clipboard-list",
+      "fields": [
+        {
+          "name": "_id",
+          "type": "ObjectId",
+          "meta": "PK"
+        },
+        {
+          "name": "orderNumber",
+          "type": "String",
+          "meta": "unique"
+        },
+        {
+          "name": "supplierId",
+          "type": "ObjectId",
+          "meta": "FK → Supplier"
+        },
+        {
+          "name": "warehouseId",
+          "type": "ObjectId",
+          "meta": "FK → Warehouse"
+        },
+        {
+          "name": "status",
+          "type": "String"
+        },
+        {
+          "name": "items",
+          "type": "POItem[]",
+          "meta": "embedded",
+          "italic": true
+        },
+        {
+          "name": "totals",
+          "type": "Object"
+        },
+        {
+          "name": "createdBy",
+          "type": "ObjectId",
+          "meta": "FK → User"
+        },
+        {
+          "name": "createdAt / updatedAt",
+          "type": "timestamps"
+        }
+      ],
+      "titleBgColor": "#f1ebfa",
+      "stylePack": "Planned",
+      "id": "po",
+      "x": 45,
+      "y": 2150,
+      "width": 444,
+      "height": 382,
+      "containerId": "ordersModule"
+    },
+    {
+      "color": "#5b9bd5",
+      "tag": "Group",
+      "title": {
+        "text": "Product document (with embedded subdocuments)",
+        "icon": "package"
+      },
+      "borderWidth": 0.5714285714285714,
+      "id": "productDoc",
+      "x": 522,
+      "y": 833,
+      "width": 841,
+      "height": 490
+    },
+    {
+      "tag": "DatabaseTable",
+      "label": "Brands",
+      "icon": "tag",
+      "fields": [
+        {
+          "name": "_id",
+          "type": "ObjectId",
+          "meta": "PK"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "meta": "unique"
+        },
+        {
+          "name": "status",
+          "type": "String"
+        },
+        {
+          "name": "slug",
+          "type": "String"
+        },
+        {
+          "name": "isArchived",
+          "type": "Boolean"
+        },
+        {
+          "name": "archivedAt",
+          "type": "Date"
+        },
+        {
+          "name": "createdAt / updatedAt",
+          "type": "timestamps"
+        },
+        {
+          "name": "products",
+          "type": "virtual",
+          "meta": "via Product.brandId (not stored)",
+          "italic": true
+        }
+      ],
+      "id": "brands",
+      "x": 15,
+      "y": 864,
+      "width": 411,
+      "height": 344
+    },
+    {
+      "tag": "DatabaseRelationship",
+      "from": "movement",
+      "to": "inventory",
+      "lineStyle": "dashed",
+      "color": "#8e6cc9",
+      "fromField": "inventoryId",
+      "toField": "_id",
+      "relType": "many-to-one",
+      "stylePack": "PlannedRef",
+      "id": "p_mov_inv",
+      "x": 1140,
+      "y": 1597,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -15,
+          0
+        ],
+        [
+          -15,
+          -38
+        ],
+        [
+          -35,
+          -38
+        ]
+      ]
+    },
+    {
+      "tag": "DatabaseTable",
+      "label": "Employee",
+      "icon": "briefcase",
+      "fields": [
+        {
+          "name": "_id",
+          "type": "ObjectId",
+          "meta": "PK"
+        },
+        {
+          "name": "userId",
+          "type": "ObjectId",
+          "meta": "FK → User, required, unique"
+        },
+        {
+          "name": "code",
+          "type": "String",
+          "meta": "unique"
+        },
+        {
+          "name": "salary",
+          "type": "Number"
+        },
+        {
+          "name": "hiredAt",
+          "type": "Date"
+        },
+        {
+          "name": "leftAt",
+          "type": "Date"
+        },
+        {
+          "name": "department",
+          "type": "String"
+        },
+        {
+          "name": "job",
+          "type": "String"
+        },
+        {
+          "name": "jobRole",
+          "type": "String"
+        },
+        {
+          "name": "status",
+          "type": "String"
+        },
+        {
+          "name": "isArchived",
+          "type": "Boolean"
+        },
+        {
+          "name": "archivedAt",
+          "type": "Date"
+        },
+        {
+          "name": "createdAt / updatedAt",
+          "type": "timestamps"
+        }
+      ],
+      "id": "employee",
+      "x": 375,
+      "y": 25,
+      "width": 362,
+      "height": 534
+    },
+    {
+      "tag": "DatabaseRelationship",
+      "from": "employee",
+      "to": "user",
+      "fromField": "userId",
+      "toField": "_id",
+      "relType": "many-to-one",
+      "id": "r_emp",
+      "x": 375,
+      "y": 122,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -88,
+          0
+        ]
+      ]
+    },
+    {
+      "tag": "DatabaseRelationship",
+      "from": "movement",
+      "to": "user",
+      "lineStyle": "dashed",
+      "color": "#8e6cc9",
+      "fromField": "createdBy",
+      "toField": "_id",
+      "relType": "many-to-one",
+      "stylePack": "PlannedRef",
+      "id": "p_mov_user",
+      "x": 1140,
+      "y": 1939,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -662,
+          0
+        ],
+        [
+          -662,
+          -1150
+        ],
+        [
+          -809,
+          -1150
+        ],
+        [
+          -809,
+          -1817
+        ],
+        [
+          -853,
+          -1817
+        ]
+      ]
+    },
+    {
+      "tag": "DatabaseRelationship",
+      "from": "po",
+      "to": "supplier",
+      "lineStyle": "dashed",
+      "color": "#8e6cc9",
+      "fromField": "supplierId",
+      "toField": "_id",
+      "relType": "many-to-one",
+      "stylePack": "PlannedRef",
+      "id": "p_po_sup",
+      "x": 489,
+      "y": 2285,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          -1492
+        ],
+        [
+          334,
+          -1492
+        ],
+        [
+          334,
+          -1779
+        ],
+        [
+          411,
+          -1779
+        ]
+      ]
+    },
+    {
+      "borderColor": "#8e6cc9",
+      "borderStyle": "dashed",
+      "tag": "DatabaseTable",
+      "label": "SalesOrder (proposed) — buyer: User",
+      "icon": "shopping-cart",
+      "fields": [
+        {
+          "name": "_id",
+          "type": "ObjectId",
+          "meta": "PK"
+        },
+        {
+          "name": "orderNumber",
+          "type": "String",
+          "meta": "unique"
+        },
+        {
+          "name": "userId",
+          "type": "ObjectId",
+          "meta": "FK → User (buyer account)"
+        },
+        {
+          "name": "warehouseId",
+          "type": "ObjectId",
+          "meta": "FK → Warehouse"
+        },
+        {
+          "name": "status",
+          "type": "String"
+        },
+        {
+          "name": "items",
+          "type": "SOItem[]",
+          "meta": "embedded",
+          "italic": true
+        },
+        {
+          "name": "totals",
+          "type": "Object"
+        },
+        {
+          "name": "createdBy",
+          "type": "ObjectId",
+          "meta": "FK → User"
+        },
+        {
+          "name": "createdAt / updatedAt",
+          "type": "timestamps"
+        }
+      ],
+      "titleBgColor": "#f1ebfa",
+      "stylePack": "Planned",
+      "id": "so",
+      "x": 1000,
+      "y": 2150,
+      "width": 364,
+      "height": 382,
+      "containerId": "ordersModule"
+    },
+    {
+      "tag": "DatabaseTable",
+      "label": "Product",
+      "icon": "package",
+      "fields": [
+        {
+          "name": "_id",
+          "type": "ObjectId",
+          "meta": "PK"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "meta": "unique"
+        },
+        {
+          "name": "slug",
+          "type": "String"
+        },
+        {
+          "name": "brandId",
+          "type": "ObjectId",
+          "meta": "FK → Brands, nullable"
+        },
+        {
+          "name": "attributes",
+          "type": "[{name, value}]",
+          "meta": "embedded",
+          "italic": true
+        },
+        {
+          "name": "variants",
+          "type": "VariantDB[]",
+          "meta": "LEGACY embedded — current code, pending alignment",
+          "italic": true
+        },
+        {
+          "name": "status",
+          "type": "String"
+        },
+        {
+          "name": "isArchived",
+          "type": "Boolean"
+        },
+        {
+          "name": "archivedAt",
+          "type": "Date"
+        },
+        {
+          "name": "createdAt / updatedAt",
+          "type": "timestamps"
+        }
+      ],
+      "id": "product",
+      "x": 542,
+      "y": 883,
+      "width": 565,
+      "height": 420,
+      "containerId": "productDoc"
+    },
+    {
+      "tag": "DatabaseRelationship",
+      "from": "so",
+      "to": "soItems",
+      "label": "embeds",
+      "lineStyle": "dashed",
+      "color": "#8e6cc9",
+      "fromField": "items",
+      "relType": "one-to-many",
+      "stylePack": "PlannedRef",
+      "labelPlacement": {
+        "x": 54.5,
+        "y": -122.5,
+        "width": 47,
+        "height": 16
+      },
+      "id": "p_so_items",
+      "x": 1364,
+      "y": 2399,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          78,
+          0
+        ],
+        [
+          78,
+          -229
+        ],
+        [
+          156,
+          -229
+        ]
+      ]
+    },
+    {
+      "tag": "DatabaseRelationship",
+      "from": "po",
+      "to": "warehouse",
+      "lineStyle": "dashed",
+      "color": "#8e6cc9",
+      "fromField": "warehouseId",
+      "toField": "_id",
+      "relType": "many-to-one",
+      "stylePack": "PlannedRef",
+      "id": "p_po_wh",
+      "x": 45,
+      "y": 2323,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -7,
+          0
+        ],
+        [
+          -7,
+          -203
+        ],
+        [
+          399,
+          -203
+        ],
+        [
+          399,
+          -764
+        ],
+        [
+          272,
+          -764
+        ]
+      ]
+    },
+    {
+      "borderColor": "#8e6cc9",
+      "borderStyle": "dashed",
+      "tag": "DatabaseTable",
+      "label": "Warehouse (proposed)",
+      "icon": "warehouse",
+      "fields": [
+        {
+          "name": "_id",
+          "type": "ObjectId",
+          "meta": "PK"
+        },
+        {
+          "name": "name",
+          "type": "String"
+        },
+        {
+          "name": "slug",
+          "type": "String"
+        },
+        {
+          "name": "code",
+          "type": "String",
+          "meta": "generated, unique"
+        },
+        {
+          "name": "address",
+          "type": "String"
+        },
+        {
+          "name": "isActive",
+          "type": "Boolean"
+        },
+        {
+          "name": "status",
+          "type": "String"
+        },
+        {
+          "name": "isArchived",
+          "type": "Boolean"
+        },
+        {
+          "name": "archivedAt",
+          "type": "Date"
+        },
+        {
+          "name": "createdAt / updatedAt",
+          "type": "timestamps"
+        }
+      ],
+      "titleBgColor": "#f1ebfa",
+      "stylePack": "Planned",
+      "id": "warehouse",
+      "x": 45,
+      "y": 1500,
+      "width": 272,
+      "height": 420,
+      "containerId": "plannedZone"
+    },
+    {
+      "tag": "DatabaseRelationship",
+      "from": "supplier",
+      "to": "user",
+      "fromField": "user_id",
+      "relType": "many-to-one",
+      "toField": "_id",
+      "id": "r_sup",
+      "x": 900,
+      "y": 544,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -85,
+          0
+        ],
+        [
+          -85,
+          39
+        ],
+        [
+          -561,
+          39
+        ],
+        [
+          -561,
+          -422
+        ],
+        [
+          -613,
+          -422
+        ]
+      ]
+    },
+    {
+      "from": "variant",
+      "to": "product",
+      "fromField": "productId",
+      "toField": "_id",
+      "relType": "many-to-one",
+      "label": "target",
+      "tag": "DatabaseRelationship",
+      "stylePack": "PlannedRef",
+      "lineStyle": "dashed",
+      "color": "#8e6cc9",
+      "labelPlacement": {
+        "x": -101.5,
+        "y": -8,
+        "width": 35,
+        "height": 16
+      },
+      "id": "p_var_prod",
+      "x": 1443,
+      "y": 930,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -168,
+          0
+        ],
+        [
+          -168,
+          12
+        ],
+        [
+          -336,
+          12
+        ]
+      ]
+    },
+    {
+      "borderColor": "#8e6cc9",
+      "borderStyle": "dotted",
+      "tag": "DatabaseTable",
+      "label": "PurchaseOrder.items[] (embedded)",
+      "fields": [
+        {
+          "name": "variantId",
+          "type": "ObjectId",
+          "meta": "FK → Variant"
+        },
+        {
+          "name": "quantity",
+          "type": "Number"
+        },
+        {
+          "name": "unitCost",
+          "type": "Number"
+        }
+      ],
+      "titleBgColor": "#faf7fd",
+      "stylePack": "PlannedEmbedded",
+      "id": "poItems",
+      "x": 520,
+      "y": 2150,
+      "width": 311,
+      "height": 154,
+      "containerId": "ordersModule"
+    },
+    {
+      "borderColor": "#8e6cc9",
+      "borderStyle": "dotted",
+      "tag": "DatabaseTable",
+      "label": "SalesOrder.items[] (embedded)",
+      "fields": [
+        {
+          "name": "variantId",
+          "type": "ObjectId",
+          "meta": "FK → Variant"
+        },
+        {
+          "name": "quantity",
+          "type": "Number"
+        },
+        {
+          "name": "unitPrice",
+          "type": "Number"
+        }
+      ],
+      "titleBgColor": "#faf7fd",
+      "stylePack": "PlannedEmbedded",
+      "id": "soItems",
+      "x": 1520,
+      "y": 2150,
+      "width": 279,
+      "height": 154,
+      "containerId": "ordersModule"
+    },
+    {
+      "tag": "DatabaseTable",
+      "label": "User",
+      "icon": "users",
+      "fields": [
+        {
+          "name": "_id",
+          "type": "ObjectId",
+          "meta": "PK"
+        },
+        {
+          "name": "username",
+          "type": "String"
+        },
+        {
+          "name": "email",
+          "type": "String",
+          "meta": "unique"
+        },
+        {
+          "name": "password",
+          "type": "String"
+        },
+        {
+          "name": "role",
+          "type": "String"
+        },
+        {
+          "name": "permissions",
+          "type": "String[]"
+        },
+        {
+          "name": "status",
+          "type": "String"
+        },
+        {
+          "name": "age",
+          "type": "Number"
+        },
+        {
+          "name": "gender",
+          "type": "String"
+        },
+        {
+          "name": "lockedUntil",
+          "type": "Date"
+        },
+        {
+          "name": "slug",
+          "type": "String"
+        },
+        {
+          "name": "passwordChangedAt",
+          "type": "Date"
+        },
+        {
+          "name": "failedLoginAttempts",
+          "type": "Number"
+        },
+        {
+          "name": "lastLoginAt",
+          "type": "Date"
+        },
+        {
+          "name": "isArchived",
+          "type": "Boolean"
+        },
+        {
+          "name": "archivedAt",
+          "type": "Date"
+        },
+        {
+          "name": "createdAt / updatedAt",
+          "type": "timestamps"
+        }
+      ],
+      "id": "user",
+      "x": 15,
+      "y": 63,
+      "width": 272,
+      "height": 686
+    },
+    {
+      "borderColor": "#8e6cc9",
+      "tag": "DatabaseTable",
+      "label": "Variant — TARGET normalized collection",
+      "icon": "layers",
+      "fields": [
+        {
+          "name": "_id",
+          "type": "ObjectId",
+          "meta": "PK"
+        },
+        {
+          "name": "productId",
+          "type": "ObjectId",
+          "meta": "FK → Product, required (target; not yet in code)"
+        },
+        {
+          "name": "price",
+          "type": "Number",
+          "meta": "required"
+        },
+        {
+          "name": "finalPrice",
+          "type": "Number"
+        },
+        {
+          "name": "stock",
+          "type": "Number"
+        },
+        {
+          "name": "colors",
+          "type": "[{name, hex}]"
+        },
+        {
+          "name": "highlights",
+          "type": "String[]"
+        },
+        {
+          "name": "specification",
+          "type": "[groups/items]"
+        },
+        {
+          "name": "status",
+          "type": "String"
+        },
+        {
+          "name": "createdAt / updatedAt",
+          "type": "timestamps"
+        },
+        {
+          "name": "⚠ declared in code today without productId",
+          "italic": true
+        }
+      ],
+      "id": "variant",
+      "x": 1443,
+      "y": 833,
+      "width": 547,
+      "height": 458
+    },
+    {
+      "tag": "DatabaseRelationship",
+      "from": "session",
+      "to": "user",
+      "fromField": "userId",
+      "relType": "many-to-one",
+      "toField": "_id",
+      "id": "r_sess",
+      "x": 900,
+      "y": 122,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -81,
+          0
+        ],
+        [
+          -81,
+          -107
+        ],
+        [
+          -569,
+          -107
+        ],
+        [
+          -569,
+          0
+        ],
+        [
+          -613,
+          0
+        ]
+      ]
+    },
+    {
+      "tag": "DatabaseRelationship",
+      "from": "brands",
+      "to": "product",
+      "label": "virtual",
+      "lineStyle": "dotted",
+      "color": "#7a7a7a",
+      "fromField": "products",
+      "toField": "brandId",
+      "relType": "one-to-many",
+      "labelPlacement": {
+        "x": 2,
+        "y": -8,
+        "width": 36,
+        "height": 16
+      },
+      "id": "r_virtual",
+      "x": 426,
+      "y": 1189,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          83,
+          0
+        ],
+        [
+          83,
+          -133
+        ],
+        [
+          116,
+          -133
+        ]
+      ]
+    },
+    {
+      "tag": "Textbox",
+      "text": "**Planned design — not implemented**\nPurple dashed tables are proposed collections only; no Mongoose schemas exist yet.\n- Product stays shared across warehouses; Inventory holds stock per warehouse + variant.\n- **Orders module:** two distinct collections — SalesOrder (buyer = User via userId) and PurchaseOrder (supplier via supplierId) — each with embedded line items.\n- Variant refs target the normalized Variant collection (Variant.productId → Product).",
+      "fontSize": "small",
+      "id": "plannedNote",
+      "x": 1720,
+      "y": 1500,
+      "width": 343.984375,
+      "height": 146.515625,
+      "containerId": "plannedZone"
+    },
+    {
+      "color": "#8e6cc9",
+      "borderStyle": "dashed",
+      "tag": "Group",
+      "title": {
+        "text": "PLANNED / UNDER DEVELOPMENT — proposed design-level entities, NOT existing Mongoose schemas",
+        "icon": "construction"
+      },
+      "borderWidth": 0.5714285714285714,
+      "id": "plannedZone",
+      "x": 15,
+      "y": 1430,
+      "width": 2060,
+      "height": 1260
+    },
+    {
+      "tag": "Textbox",
+      "text": "**Implementation notes (current develop)**\n- **User is the single account entity** (shared login/identity). There is no Customer collection. The code still registers this Mongoose model under the legacy name 'Customer' — rename to 'User' is pending; refs from Session/Supplier/Employee already target User.\n- Employee (employee profile) and Supplier (supplier profile) are separate profile entities linked to User.\n- Brands → Product is a virtual (Product.brandId); Brands stores no product array.\n- **Variant alignment:** the intended design is a separate **Variant collection with productId → Product**. Product.variants (embedded) is the legacy/current implementation pending alignment, not the target design.\n- PersonDB is only an exported Schema fragment, not a model/collection.",
+      "fontSize": "small",
+      "id": "notes",
+      "x": 1450,
+      "y": 25,
+      "width": 561.75,
+      "height": 159.5625
+    },
+    {
+      "tag": "DatabaseRelationship",
+      "from": "movement",
+      "to": "warehouse",
+      "label": "to",
+      "lineStyle": "dashed",
+      "color": "#8e6cc9",
+      "fromField": "toWarehouseId",
+      "toField": "_id",
+      "relType": "many-to-one",
+      "stylePack": "PlannedRef",
+      "labelPlacement": {
+        "x": -336,
+        "y": -307,
+        "width": 12,
+        "height": 16
+      },
+      "id": "p_mov_to",
+      "x": 1140,
+      "y": 1787,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -31,
+          0
+        ],
+        [
+          -31,
+          -299
+        ],
+        [
+          -605,
+          -299
+        ],
+        [
+          -605,
+          -307
+        ],
+        [
+          -640,
+          -307
+        ],
+        [
+          -640,
+          -228
+        ],
+        [
+          -823,
+          -228
+        ]
+      ]
+    },
+    {
+      "tag": "DatabaseRelationship",
+      "from": "po",
+      "to": "poItems",
+      "label": "embeds",
+      "lineStyle": "dashed",
+      "color": "#8e6cc9",
+      "fromField": "items",
+      "relType": "one-to-many",
+      "stylePack": "PlannedRef",
+      "labelPlacement": {
+        "x": 2.5,
+        "y": -46,
+        "width": 47,
+        "height": 16
+      },
+      "id": "p_po_items",
+      "x": 489,
+      "y": 2399,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          26,
+          0
+        ],
+        [
+          26,
+          -229
+        ],
+        [
+          31,
+          -229
+        ]
+      ]
+    },
+    {
+      "tag": "DatabaseRelationship",
+      "from": "product",
+      "to": "brands",
+      "label": "nullable",
+      "fromField": "brandId",
+      "toField": "_id",
+      "relType": "many-to-one",
+      "startArrowhead": "crowFootZeroOrMany",
+      "endArrowhead": "crowFootZeroOrOne",
+      "labelPlacement": {
+        "x": -101,
+        "y": -141,
+        "width": 45,
+        "height": 16
+      },
+      "id": "r_brand",
+      "x": 542,
+      "y": 1056,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -41,
+          0
+        ],
+        [
+          -41,
+          -133
+        ],
+        [
+          -116,
+          -133
+        ]
+      ]
+    },
+    {
+      "tag": "DatabaseRelationship",
+      "from": "so",
+      "to": "warehouse",
+      "lineStyle": "dashed",
+      "color": "#8e6cc9",
+      "fromField": "warehouseId",
+      "toField": "_id",
+      "relType": "many-to-one",
+      "stylePack": "PlannedRef",
+      "id": "p_so_wh",
+      "x": 1000,
+      "y": 2323,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -493,
+          0
+        ],
+        [
+          -493,
+          -764
+        ],
+        [
+          -683,
+          -764
+        ]
+      ]
+    },
+    {
+      "tag": "DatabaseRelationship",
+      "from": "movement",
+      "to": "warehouse",
+      "label": "from",
+      "lineStyle": "dashed",
+      "color": "#8e6cc9",
+      "fromField": "fromWarehouseId",
+      "toField": "_id",
+      "relType": "many-to-one",
+      "stylePack": "PlannedRef",
+      "labelPlacement": {
+        "x": -343.5,
+        "y": -293,
+        "width": 27,
+        "height": 16
+      },
+      "id": "p_mov_from",
+      "x": 1140,
+      "y": 1749,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -23,
+          0
+        ],
+        [
+          -23,
+          -277
+        ],
+        [
+          -58,
+          -277
+        ],
+        [
+          -58,
+          -285
+        ],
+        [
+          -602,
+          -285
+        ],
+        [
+          -602,
+          -277
+        ],
+        [
+          -626,
+          -277
+        ],
+        [
+          -626,
+          -190
+        ],
+        [
+          -823,
+          -190
+        ]
+      ]
+    },
+    {
+      "borderColor": "#8e6cc9",
+      "borderStyle": "dashed",
+      "tag": "DatabaseTable",
+      "label": "Inventory (proposed) — per-warehouse stock",
+      "icon": "boxes",
+      "fields": [
+        {
+          "name": "_id",
+          "type": "ObjectId",
+          "meta": "PK"
+        },
+        {
+          "name": "productId",
+          "type": "ObjectId",
+          "meta": "FK → Product"
+        },
+        {
+          "name": "variantId",
+          "type": "ObjectId",
+          "meta": "FK → Variant (req. for variant-level stock)"
+        },
+        {
+          "name": "warehouseId",
+          "type": "ObjectId",
+          "meta": "FK → Warehouse"
+        },
+        {
+          "name": "onHand",
+          "type": "Number",
+          "meta": "quantity"
+        },
+        {
+          "name": "reservedQuantity",
+          "type": "Number"
+        },
+        {
+          "name": "availableQuantity",
+          "type": "Number",
+          "meta": "derived = onHand − reserved",
+          "italic": true
+        },
+        {
+          "name": "createdAt / updatedAt",
+          "type": "timestamps"
+        },
+        {
+          "name": "unique {warehouseId, variantId}",
+          "type": "index",
+          "meta": "or productId for product-level stock",
+          "italic": true
+        }
+      ],
+      "titleBgColor": "#f1ebfa",
+      "stylePack": "Planned",
+      "id": "inventory",
+      "x": 520,
+      "y": 1500,
+      "width": 585,
+      "height": 382,
+      "containerId": "plannedZone"
+    },
+    {
+      "tag": "DatabaseTable",
+      "label": "Supplier",
+      "icon": "truck",
+      "fields": [
+        {
+          "name": "_id",
+          "type": "ObjectId",
+          "meta": "PK"
+        },
+        {
+          "name": "user_id",
+          "type": "ObjectId",
+          "meta": "FK → User"
+        },
+        {
+          "name": "name",
+          "type": "String"
+        },
+        {
+          "name": "email",
+          "type": "String"
+        },
+        {
+          "name": "phone",
+          "type": "String"
+        },
+        {
+          "name": "address",
+          "type": "String"
+        },
+        {
+          "name": "createdAt / updatedAt",
+          "type": "timestamps"
+        }
+      ],
+      "id": "supplier",
+      "x": 900,
+      "y": 447,
+      "width": 272,
+      "height": 306
+    }
+  ]
+}
