@@ -20,3 +20,4 @@ export interface IEmployeeImpl {
   delete(id: string): Promise<Entity | null>;
   list(query: Partial<QueryResult>): Promise<PaginatedResult<Entity>>;
 }
+// findByJob findByDepartment findByEmail findByName findByManager findLastEmployeeCode

@@ -21,8 +21,8 @@ export const CoreEmployee = z.object({
   job: z.enum(EMP_JOBS, { error: "Invalid job value" }),
   jobRole: z.enum(EMP_ROLE, { error: "Invalid job role value" }),
   salary: z.number().nonnegative().default(0),
-  hiredAt: z.coerce.date().optional(),
-  leftAt: z.coerce.date().nullable().optional(),
+  hiredAt: z.coerce.date(),
+  leftAt: z.coerce.date().nullable(),
   status: z
     .enum(EMP_STATUS, { error: "Invalid status value" })
     .default("pending"),
@@ -45,22 +45,17 @@ export const bootstrapAdmin = CoreEmployee.pick({
   job: true,
   salary: true,
   hiredAt: true,
-}).partial({ salary: true, hiredAt: true }).extend({
-  jobRole: z.literal("admin").default("admin"),
-});
+})
+  .partial({ salary: true, hiredAt: true })
+  .extend({
+    jobRole: z.literal("admin").default("admin"),
+  });
 
 /** Create login account + employee profile in one request. */
 export const hireEmployee = z.object({
-  username: z
-    .string({ error: "username is required" })
-    .trim()
-    .min(3)
-    .max(50),
+  username: z.string({ error: "username is required" }).trim().min(3).max(50),
   email: z.email({ error: "invalid email" }).trim().toLowerCase(),
-  password: z
-    .string({ error: "password is required" })
-    .min(6)
-    .max(30),
+  password: z.string({ error: "password is required" }).min(6).max(30),
   department: z.enum(EMP_DEPARTMENT, { error: "Invalid department value" }),
   job: z.enum(EMP_JOBS, { error: "Invalid job value" }),
   jobRole: z.enum(EMP_ROLE, { error: "Invalid job role value" }),
