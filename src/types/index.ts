@@ -61,12 +61,9 @@ export interface IBaseImage {
 
 export interface PaginationMeta {
   total: number;
-  // results: number;
   limit: number;
   pages: number;
   page: number;
-  // hasNextPage: number;
-  // hasPrevPage: boolean;
 }
 export interface QueryResult {
   page: number;

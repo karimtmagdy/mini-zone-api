@@ -23,7 +23,6 @@ const BrandDB = new Schema<BrandDocument>(
       index: true,
     },
     slug: slugField,
-    products: { type: Number, default: 0, min: 0 },
     ...archiveFields,
   },
   { timestamps: true },

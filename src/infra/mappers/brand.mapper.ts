@@ -10,7 +10,6 @@ export class BrandMapper {
     const data: BrandProps = {
       name: doc.name,
       slug: doc.slug,
-      products: doc.products,
       status: doc.status,
       isArchived: doc.isArchived,
       archivedAt: doc.archivedAt,

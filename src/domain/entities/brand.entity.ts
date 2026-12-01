@@ -11,7 +11,6 @@ export class BrandEntity extends AggregateRoot<
 > {
   public name: string;
   public readonly slug: string;
-  public readonly products: number;
 
   constructor(params: {
     id: string;
@@ -31,6 +30,5 @@ export class BrandEntity extends AggregateRoot<
 
     this.name = params.data.name;
     this.slug = params.data.slug;
-    this.products = params.data.products;
   }
 }

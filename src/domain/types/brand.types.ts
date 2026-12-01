@@ -14,7 +14,6 @@ export const BRAND_STATUS = getStatus(BRAND_TRANSITIONS);
 export interface BrandFields {
   name: string;
   readonly slug: string;
-  readonly products: number;
 }
 
 export interface BrandProps extends BrandFields {

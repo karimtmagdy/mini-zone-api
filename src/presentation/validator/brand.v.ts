@@ -12,7 +12,6 @@ export const CoreBrand = z.object({
     .enum(BRAND_STATUS, { error: "Invalid status value" })
     .default("inactive"),
   slug: SLUG,
-  products: z.number().int().nonnegative(),
   isArchived: z.boolean().default(false),
   archivedAt: z.date().nullable(),
 });

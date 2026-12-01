@@ -20,6 +20,7 @@ export class BrandRepo implements BrandImplement {
 
   async findById(id: string): Promise<BrandEntity | null> {
     const doc = await this.db.findById(id);
+    // .populate("productList");
     if (!doc) return null;
     return BrandMapper.toDomain(doc.toObject());
   }
@@ -101,18 +102,18 @@ export class BrandRepo implements BrandImplement {
         sort: query.sort,
       },
       {
-        filterFields: ["name", "status", "isArchived", "products"],
-        sortFields: ["name", "createdAt", "updatedAt", "products", "status"],
+        filterFields: ["name", "status", "isArchived"],
+        sortFields: ["name", "createdAt", "updatedAt", "status"],
         selectFields: [
           "name",
           "slug",
-          "products",
           "status",
           "isArchived",
           "archivedAt",
           "createdAt",
           "updatedAt",
         ],
+        // populate: ["productList"],
         searchMode: "regex",
         searchFields: ["name", "slug"],
         defaultSort: "-createdAt",
@@ -122,6 +123,7 @@ export class BrandRepo implements BrandImplement {
       .search()
       .sort()
       .fields()
+      .populate()
       .paginate();
 
     const { data, meta } = await features.execute();
