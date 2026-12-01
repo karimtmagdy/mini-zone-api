@@ -32,7 +32,12 @@ const CategoryDB = new Schema<CategoryDocument>(
   { timestamps: true },
 );
 applySlugify(CategoryDB, "name");
-applyVirtual({ schema: CategoryDB, ref: "Product", foreign: "categoryId" });
+applyVirtual({
+  schema: CategoryDB,
+  ref: "Product",
+  foreign: "categoryId",
+  as: "productList",
+});
 // CategorySchema.virtual("subcategories", {
 //   ref: "SubCategory",
 //   localField: "_id",

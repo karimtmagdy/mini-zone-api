@@ -29,7 +29,12 @@ const BrandDB = new Schema<BrandDocument>(
   { timestamps: true },
 );
 applySlugify(BrandDB, "name");
-applyVirtual({ schema: BrandDB, ref: "Product", foreign: "brandId" });
+applyVirtual({
+  schema: BrandDB,
+  ref: "Product",
+  foreign: "brandId",
+  as: "productList",
+});
 BrandDB.index({ name: "text" });
 // BrandDB.index({ archivedAt: 1 }, { expireAfterSeconds: 90 * 24 * 60 * 60 }); // 90 days
 export const brandDB = model<BrandDocument>("Brands", BrandDB);

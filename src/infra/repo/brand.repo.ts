@@ -1,4 +1,4 @@
-import { Model, SortOrder } from "mongoose";
+import { Model } from "mongoose";
 import { BrandImplement } from "@/app/rules/brand.impl";
 import { BrandDocument } from "@/domain/types/brand.types";
 import { BrandMapper } from "@/infra/mappers/brand.mapper";
@@ -9,7 +9,7 @@ import {
   CreateBrandInput,
   UpdateBrandInput,
 } from "@/presentation/validator/brand.v";
-
+import { APIFeatures } from "@/common/api/api-feat";
 export class BrandRepo implements BrandImplement {
   constructor(private readonly db: Model<BrandDocument>) {}
 
@@ -91,52 +91,49 @@ export class BrandRepo implements BrandImplement {
   async list(
     query: Partial<QueryResult>,
   ): Promise<PaginatedResult<BrandEntity>> {
-    const page = Math.max(1, Number(query.page ?? 1));
-    const limit = Math.max(1, Number(query.limit ?? 10));
-    const skip = (page - 1) * limit;
+    const features = new APIFeatures<BrandDocument>(
+      this.db,
+      {
+        page: query.page,
+        limit: query.limit,
+        search: query.search,
+        fields: query.fields,
+        sort: query.sort,
+      },
+      {
+        filterFields: ["name", "status", "isArchived", "products"],
+        sortFields: ["name", "createdAt", "updatedAt", "products", "status"],
+        selectFields: [
+          "name",
+          "slug",
+          "products",
+          "status",
+          "isArchived",
+          "archivedAt",
+          "createdAt",
+          "updatedAt",
+        ],
+        searchMode: "regex",
+        searchFields: ["name", "slug"],
+        defaultSort: "-createdAt",
+      },
+    )
+      .filter()
+      .search()
+      .sort()
+      .fields()
+      .paginate();
 
-    const filter: Record<string, unknown> = {};
-    if (query.search) {
-      filter.$or = [
-        { name: { $regex: query.search, $options: "i" } },
-        { slug: { $regex: query.search, $options: "i" } },
-      ];
-    }
-
-    const sort: Record<string, SortOrder> = {};
-    if (query.sort) {
-      const sortFields = query.sort.split(",");
-      for (const field of sortFields) {
-        const [k, ...rest] = field.split(":");
-        const order = rest[0] === "desc" ? -1 : 1;
-        if (k) sort[k] = order;
-      }
-    }
-    if (Object.keys(sort).length === 0) {
-      sort.createdAt = -1;
-    }
-
-    const projection = query.fields
-      ? query.fields.split(",").filter(Boolean).join(" ")
-      : undefined;
-
-    const [total, docs] = await Promise.all([
-      this.db.countDocuments(filter),
-      this.db
-        .find(filter, projection)
-        .sort(sort)
-        .skip(skip)
-        .limit(limit)
-        .lean<BrandDocument[]>()
-        .exec(),
-    ]);
-
-    const pages = Math.ceil(total / limit);
-    const data = docs.map((doc) => BrandMapper.toDomain(doc));
+    const { data, meta } = await features.execute();
 
     return {
-      data,
-      meta: { total, limit, pages, page },
+      data: data.map((doc) => BrandMapper.toDomain(doc)),
+      meta: {
+        total: meta.total,
+        limit: meta.limit,
+        pages: meta.pages,
+        page: meta.page,
+      },
     };
   }
 }

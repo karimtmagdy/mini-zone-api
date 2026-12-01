@@ -39,6 +39,7 @@ applyVirtual({
   schema: SubcategoryDB,
   ref: "Product",
   foreign: "subcategoryId",
+  as: "productList",
 });
 SubcategoryDB.index({ name: "text" });
 // SubcategoryDB.index({ archivedAt: 1 }, { expireAfterSeconds: 90 * 24 * 60 * 60 }); // 90 days
