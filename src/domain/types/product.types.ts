@@ -14,11 +14,12 @@ export const PRODUCT_STATUS = getStatus(PRODUCT_TRANSITIONS);
 export interface ProductFields {
   name: string;
   readonly slug: string;
-  // readonly products: number;
-  brandId: string;
-  categoryId: string;
-  subcategoryId: string[];
+  brandId: Types.ObjectId | null;
+  categoryId: Types.ObjectId | null;
+  subcategoryId: Types.ObjectId[];
   description: string;
+  // attributes: IKeyValue[];
+  // variants: VariantDoc[];
 }
 
 export interface ProductProps extends ProductFields {

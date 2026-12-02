@@ -1,16 +1,18 @@
-import { PRODUCT_STATUS } from "@/app/atom/products.db";
-import { SLUG } from "@/common/zod-default";
 import { z } from "zod/v4";
+import { PRODUCT_STATUS } from "@/domain/types/product.types";
+import { SLUG } from "@/common/zod-default";
 
 export const CoreProduct = z.object({
   name: z
     .string({ error: "product name is required" })
-    .min(3, { error: "product name must be at least 3 characters long" })
+    .min(2, { error: "product name must be at least 2 characters long" })
     .max(100, {
       error: "product name must be at most 100 characters long",
     }),
   description: z.string(),
   // .min(10, "Description must be at least 10 characters long")
+  // .max(1000, {message: "description must be at most 1000 characters long",}),
+
   brandId: z.string({ error: "brand is required" }),
   categoryId: z.string(),
   subcategoryId: z.array(z.string()),
@@ -26,7 +28,7 @@ export const CoreProduct = z.object({
   //   .array(z.object({ key: z.string(), value: z.string() }))
   //   .optional(),
   // metadata: z.record(z.string(), z.any()).optional(),
-
+//  variants: z.array(CoreVariant).min(1),
   slug: SLUG,
   isArchived: z.boolean().default(false),
   archivedAt: z.date().nullable(),
