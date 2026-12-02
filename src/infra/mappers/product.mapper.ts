@@ -5,7 +5,7 @@ import {
   ProductProps,
 } from "@/domain/types/product.types";
 
-export class BrandMapper {
+export class ProductMapper {
   static toDomain(doc: ProductDocument): ProductEntity {
     const data: ProductProps = {
       name: doc.name,

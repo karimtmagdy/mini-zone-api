@@ -3,7 +3,7 @@ import brandRouter from "./brand.routes";
 import categoryRouter from "./category.routes";
 // import customerRouter from "./customer.routes";
 // import subcategoryRouter from "./subcategory.routes";
-// import productRouter from "./product.routes";
+import productRouter from "./product.routes";
 // import variantRouter from "./variants.routes";
 // import inventoryRouter from "./inventory.routes";
 // import warehouseRouter from "./warehouse.routes";
@@ -24,7 +24,7 @@ const publicRoutes: Route[] = [
   categoryRouter,
   // customerRouter,
   // subcategoryRouter,
-  // productRouter,
+  productRouter,
   // variantRouter,
   // inventoryRouter,
   // warehouseRouter,
