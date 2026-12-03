@@ -12,8 +12,7 @@ export class SubCategoryEntity extends AggregateRoot<
 > {
   public name: string;
   public readonly slug: string;
-  public readonly products: number;
-  public readonly category: Types.ObjectId[];
+  public readonly categoryIds: Types.ObjectId[];
 
   constructor(params: {
     id: string;
@@ -33,7 +32,6 @@ export class SubCategoryEntity extends AggregateRoot<
 
     this.name = params.data.name;
     this.slug = params.data.slug;
-    this.products = params.data.products;
-    this.category = params.data.category;
+    this.categoryIds = params.data.categoryIds;
   }
 }

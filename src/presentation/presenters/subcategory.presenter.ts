@@ -5,8 +5,7 @@ export interface SubCategoryResponse {
   id: string;
   name: string;
   slug: string;
-  products: number;
-  category: string[];
+  categoryIds: string[];
   status: SubcategoryStatus;
   createdAt: Date;
   updatedAt: Date;
@@ -20,8 +19,7 @@ export class CategoryPresenter {
       id: entity.id,
       name: entity.name,
       slug: entity.slug,
-      products: entity.products,
-      category: entity.category.map((c) => c.toString()),
+      categoryIds: entity.categoryIds.map((c) => c.toString()),
       status: entity.status,
       createdAt: entity.createdAt,
       updatedAt: entity.updatedAt,

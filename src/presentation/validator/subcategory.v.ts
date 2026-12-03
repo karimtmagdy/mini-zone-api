@@ -12,8 +12,7 @@ export const CoreSubCategory = z.object({
     .enum(SUBCATEGORY_STATUS, { error: "Invalid status value" })
     .default("inactive"),
   slug: SLUG,
-  category: z.array(z.string()).min(1, "at least one category is required"),
-  products: z.number().int().nonnegative(),
+  categoryIds: z.array(z.string()).min(1, "at least one category is required"),
   isArchived: z.boolean().default(false),
   archivedAt: z.date().nullable(),
 });
@@ -21,13 +20,13 @@ export const CoreSubCategory = z.object({
 export const createSubCategory = CoreSubCategory.pick({
   name: true,
   status: true,
-  category: true,
+  categoryIds: true,
 }).partial({ status: true });
 
 export const updateSubCategory = CoreSubCategory.pick({
   name: true,
   status: true,
-  category: true,
+  categoryIds: true,
 }).partial();
 
 export const updateSubCategoryStatus = CoreSubCategory.pick({ status: true });

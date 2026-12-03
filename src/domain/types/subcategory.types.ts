@@ -14,8 +14,7 @@ export const SUBCATEGORY_STATUS = getStatus(SUBCATEGORY_TRANSITIONS);
 export interface SubcategoryFields {
   name: string;
   readonly slug: string;
-  readonly products: number;
-  category: Types.ObjectId[];
+  categoryIds: Types.ObjectId[];
 }
 
 export interface SubcategoryProps extends SubcategoryFields {

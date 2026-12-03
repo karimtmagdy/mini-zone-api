@@ -25,7 +25,7 @@ const SubcategoryDB = new Schema<SubCategoryDocument>(
       default: "inactive",
       index: true,
     },
-    category: [
+    categoryIds: [
       { type: Types.ObjectId, ref: "Category", required: true, index: true },
     ],
     slug: slugField,
