@@ -21,7 +21,7 @@ export class CategoryPresenter {
       name: entity.name,
       slug: entity.slug,
       products: entity.products,
-      category: entity.category,
+      category: entity.category.map((c) => c.toString()),
       status: entity.status,
       createdAt: entity.createdAt,
       updatedAt: entity.updatedAt,

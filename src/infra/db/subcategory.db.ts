@@ -29,7 +29,6 @@ const SubcategoryDB = new Schema<SubCategoryDocument>(
       { type: Types.ObjectId, ref: "Category", required: true, index: true },
     ],
     slug: slugField,
-    products: { type: Number, default: 0, min: 0 },
     ...archiveFields,
   },
   { timestamps: true },

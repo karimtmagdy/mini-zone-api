@@ -4,6 +4,7 @@ import {
   SubcategoryProps,
   SubcategoryStatus,
 } from "@/domain/types/subcategory.types";
+import { Types } from "mongoose";
 
 export class SubCategoryEntity extends AggregateRoot<
   SubcategoryStatus,
@@ -12,7 +13,7 @@ export class SubCategoryEntity extends AggregateRoot<
   public name: string;
   public readonly slug: string;
   public readonly products: number;
-  public readonly category: string[];
+  public readonly category: Types.ObjectId[];
 
   constructor(params: {
     id: string;

@@ -15,7 +15,7 @@ export interface SubcategoryFields {
   name: string;
   readonly slug: string;
   readonly products: number;
-  category: string[];
+  category: Types.ObjectId[];
 }
 
 export interface SubcategoryProps extends SubcategoryFields {
