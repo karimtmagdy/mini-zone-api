@@ -4,6 +4,7 @@ import {
   ProductProps,
   ProductStatus,
 } from "@/domain/types/product.types";
+import { VariantEntity } from "@/domain/entities/variant.entity";
 import { Types } from "mongoose";
 
 export class ProductEntity extends AggregateRoot<
@@ -16,10 +17,12 @@ export class ProductEntity extends AggregateRoot<
   public categoryId: Types.ObjectId | null;
   public subcategoryId: Types.ObjectId[];
   public description: string;
+  public variants: VariantEntity[];
 
   constructor(params: {
     id: string;
     data: ProductProps;
+    variants: VariantEntity[];
     createdAt: Date;
     updatedAt: Date;
   }) {
@@ -39,5 +42,6 @@ export class ProductEntity extends AggregateRoot<
     this.categoryId = params.data.categoryId;
     this.subcategoryId = params.data.subcategoryId;
     this.description = params.data.description;
+    this.variants = params.variants;
   }
 }

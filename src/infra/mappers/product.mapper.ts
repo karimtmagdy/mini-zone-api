@@ -4,6 +4,7 @@ import {
   ProductPersistenceData,
   ProductProps,
 } from "@/domain/types/product.types";
+import { VariantMapper } from "@/infra/mappers/variant.mapper";
 
 export class ProductMapper {
   static toDomain(doc: ProductDocument): ProductEntity {
@@ -22,6 +23,9 @@ export class ProductMapper {
     return new ProductEntity({
       id: doc._id.toString(),
       data,
+      variants: (doc.variants ?? []).map((variant) =>
+        VariantMapper.toDomain(variant),
+      ),
       createdAt: doc.createdAt,
       updatedAt: doc.updatedAt,
     });

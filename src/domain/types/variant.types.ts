@@ -10,6 +10,21 @@ export type VariantStatus = keyof typeof VARIANT_TRANSITIONS;
 
 export const VARIANT_STATUS = getStatus(VARIANT_TRANSITIONS);
 
+export interface IColor {
+  name: string;
+  hex: string | null;
+}
+
+export interface ISpecItem {
+  name: string;
+  values: string[];
+}
+
+export interface ISpecGroup {
+  group: string;
+  items: ISpecItem[];
+}
+
 export interface VariantFields {
   finalPrice: number;
   price: number;

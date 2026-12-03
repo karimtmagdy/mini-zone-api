@@ -1,46 +1,32 @@
 import { Schema, model } from "mongoose";
 import { VARIANT_STATUS, VariantDocument } from "@/domain/types/variant.types";
 
-export interface IColor {
-  name: string;
-  hex: string | null;
-}
+// const ColorDB = new Schema<IColor>(
+//   {
+//     name: { type: String, trim: true, lowercase: true, required: true },
+//     hex: { type: String, trim: true, default: null },
+//   },
+//   { _id: false },
+// );
 
-export interface ISpecItem {
-  name: string;
-  values: string[];
-}
+// const SpecItemDB = new Schema<ISpecItem>(
+//   {
+//     name: { type: String, trim: true, required: true },
+//     values: { type: [String], default: [] },
+//   },
+//   { _id: false },
+// );
 
-export interface ISpecGroup {
-  group: string;
-  items: ISpecItem[];
-}
+// const SpecGroupDB = new Schema<ISpecGroup>(
+//   {
+//     group: { type: String, trim: true, lowercase: true, required: true },
+//     items: { type: [SpecItemDB], default: [] },
+//   },
+//   { _id: false },
+// );
 
-const ColorDB = new Schema<IColor>(
-  {
-    name: { type: String, trim: true, lowercase: true, required: true },
-    hex: { type: String, trim: true, default: null },
-  },
-  { _id: false },
-);
-
-const SpecItemDB = new Schema<ISpecItem>(
-  {
-    name: { type: String, trim: true, required: true },
-    values: { type: [String], default: [] },
-  },
-  { _id: false },
-);
-
-const SpecGroupDB = new Schema<ISpecGroup>(
-  {
-    group: { type: String, trim: true, lowercase: true, required: true },
-    items: { type: [SpecItemDB], default: [] },
-  },
-  { _id: false },
-);
-
-const VariantDB = new Schema<VariantDocument>(
+/** Embedded sub-schema: variants live inside the Product document. */
+export const VariantDB = new Schema<VariantDocument>(
   {
     // costPrice: { type: Number, default: 0, min: 0 },
     price: {

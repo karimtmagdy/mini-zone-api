@@ -1,5 +1,6 @@
 import { Types } from "mongoose";
 import { getStatus } from "@/common/generator/transitions";
+import { VariantDocument } from "@/domain/types/variant.types";
 
 export const PRODUCT_TRANSITIONS = {
   active: ["inactive", "archive"],
@@ -19,7 +20,6 @@ export interface ProductFields {
   subcategoryId: Types.ObjectId[];
   description: string;
   // attributes: IKeyValue[];
-  // variants: VariantDoc[];
 }
 
 export interface ProductProps extends ProductFields {
@@ -33,6 +33,7 @@ export interface ProductDocument extends ProductFields {
   status: ProductStatus;
   isArchived: boolean;
   archivedAt: Date | null;
+  variants: VariantDocument[];
   readonly createdAt: Date;
   readonly updatedAt: Date;
 }
