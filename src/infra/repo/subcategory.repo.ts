@@ -20,7 +20,7 @@ export class SubcategoryRepo implements SubcategoryImplement {
   }
 
   async findById(id: string): Promise<SubCategoryEntity | null> {
-    const doc = await this.db.findById(id);
+    const doc = await this.db.findById(id).populate("products");
     if (!doc) return null;
     return SubcategoryMapper.toDomain(doc.toObject());
   }
@@ -40,7 +40,9 @@ export class SubcategoryRepo implements SubcategoryImplement {
     id: string,
     item: UpdateSubCategoryInput,
   ): Promise<SubCategoryEntity | null> {
-    const doc = await this.db.findByIdAndUpdate(id, item, { new: true });
+    const doc = await this.db
+      .findByIdAndUpdate(id, item, { new: true })
+      .populate("products");
     if (!doc) return null;
     return SubcategoryMapper.toDomain(doc.toObject());
   }
@@ -51,11 +53,11 @@ export class SubcategoryRepo implements SubcategoryImplement {
     const entity = SubcategoryMapper.toDomain(doc.toObject());
     entity.archive();
     if (entity.status !== "archive") entity.transition("archive");
-    const updated = await this.db.findByIdAndUpdate(
-      id,
-      SubcategoryMapper.toPersistence(entity),
-      { new: true },
-    );
+    const updated = await this.db
+      .findByIdAndUpdate(id, SubcategoryMapper.toPersistence(entity), {
+        new: true,
+      })
+      .populate("products");
     if (!updated) return null;
     return SubcategoryMapper.toDomain(updated.toObject());
   }
@@ -66,17 +68,17 @@ export class SubcategoryRepo implements SubcategoryImplement {
     const entity = SubcategoryMapper.toDomain(doc.toObject());
     entity.unarchive();
     if (entity.status !== "active") entity.transition("active");
-    const updated = await this.db.findByIdAndUpdate(
-      id,
-      SubcategoryMapper.toPersistence(entity),
-      { new: true },
-    );
+    const updated = await this.db
+      .findByIdAndUpdate(id, SubcategoryMapper.toPersistence(entity), {
+        new: true,
+      })
+      .populate("products");
     if (!updated) return null;
     return SubcategoryMapper.toDomain(updated.toObject());
   }
 
   async delete(id: string): Promise<SubCategoryEntity | null> {
-    const doc = await this.db.findByIdAndDelete(id);
+    const doc = await this.db.findByIdAndDelete(id).populate("products");
     if (!doc) return null;
     return SubcategoryMapper.toDomain(doc.toObject());
   }
@@ -106,7 +108,7 @@ export class SubcategoryRepo implements SubcategoryImplement {
           "createdAt",
           "updatedAt",
         ],
-        // populate: ["productList"],
+        populate: ["products"],
         searchMode: "regex",
         searchFields: ["name", "slug"],
         defaultSort: "-createdAt",

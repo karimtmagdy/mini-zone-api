@@ -19,7 +19,7 @@ export class CategoryRepo implements CategoryImplement {
   }
 
   async findById(id: string): Promise<CategoryEntity | null> {
-    const doc = await this.db.findById(id);
+    const doc = await this.db.findById(id).populate("products");
     if (!doc) return null;
     return CategoryMapper.toDomain(doc.toObject());
   }
@@ -47,7 +47,9 @@ export class CategoryRepo implements CategoryImplement {
     id: string,
     item: UpdateCategoryInput,
   ): Promise<CategoryEntity | null> {
-    const doc = await this.db.findByIdAndUpdate(id, item, { new: true });
+    const doc = await this.db
+      .findByIdAndUpdate(id, item, { new: true })
+      .populate("products");
     if (!doc) return null;
     return CategoryMapper.toDomain(doc.toObject());
   }
@@ -58,11 +60,11 @@ export class CategoryRepo implements CategoryImplement {
     const entity = CategoryMapper.toDomain(doc.toObject());
     entity.archive();
     if (entity.status !== "archive") entity.transition("archive");
-    const updated = await this.db.findByIdAndUpdate(
-      id,
-      CategoryMapper.toPersistence(entity),
-      { new: true },
-    );
+    const updated = await this.db
+      .findByIdAndUpdate(id, CategoryMapper.toPersistence(entity), {
+        new: true,
+      })
+      .populate("products");
     if (!updated) return null;
     return CategoryMapper.toDomain(updated.toObject());
   }
@@ -73,17 +75,17 @@ export class CategoryRepo implements CategoryImplement {
     const entity = CategoryMapper.toDomain(doc.toObject());
     entity.unarchive();
     if (entity.status !== "active") entity.transition("active");
-    const updated = await this.db.findByIdAndUpdate(
-      id,
-      CategoryMapper.toPersistence(entity),
-      { new: true },
-    );
+    const updated = await this.db
+      .findByIdAndUpdate(id, CategoryMapper.toPersistence(entity), {
+        new: true,
+      })
+      .populate("products");
     if (!updated) return null;
     return CategoryMapper.toDomain(updated.toObject());
   }
 
   async delete(id: string): Promise<CategoryEntity | null> {
-    const doc = await this.db.findByIdAndDelete(id);
+    const doc = await this.db.findByIdAndDelete(id).populate("products");
     if (!doc) return null;
     return CategoryMapper.toDomain(doc.toObject());
   }
@@ -127,6 +129,7 @@ export class CategoryRepo implements CategoryImplement {
         .sort(sort)
         .skip(skip)
         .limit(limit)
+        .populate("products")
         .lean<CategoryDocument[]>()
         .exec(),
     ]);

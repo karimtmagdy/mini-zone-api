@@ -11,6 +11,7 @@ export class CategoryMapper {
       name: doc.name,
       slug: doc.slug,
       categoryIds: doc.categoryIds,
+      products: Array.isArray(doc.products) ? doc.products.length : 0,
       status: doc.status,
       isArchived: doc.isArchived,
       archivedAt: doc.archivedAt,

@@ -28,11 +28,11 @@ const BrandDB = new Schema<BrandDocument>(
   { timestamps: true },
 );
 applySlugify(BrandDB, "name");
+// The brand's products are exposed through a `products` virtual (populated on demand).
 applyVirtual({
   schema: BrandDB,
   ref: "Product",
   foreign: "brandId",
-  as: "productList",
 });
 BrandDB.index({ name: "text" });
 // BrandDB.index({ archivedAt: 1 }, { expireAfterSeconds: 90 * 24 * 60 * 60 }); // 90 days

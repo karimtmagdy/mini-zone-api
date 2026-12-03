@@ -17,6 +17,8 @@ export interface BrandFields {
 }
 
 export interface BrandProps extends BrandFields {
+  /** Number of products linked to this brand (derived from the `products` virtual). */
+  readonly products: number;
   status: BrandStatus;
   isArchived: boolean;
   archivedAt: Date | null;
@@ -24,6 +26,8 @@ export interface BrandProps extends BrandFields {
 
 export interface BrandDocument extends BrandFields {
   readonly _id: Types.ObjectId;
+  /** Populated virtual — products whose `brandId` points back to this brand. */
+  products?: readonly unknown[];
   status: BrandStatus;
   isArchived: boolean;
   archivedAt: Date | null;

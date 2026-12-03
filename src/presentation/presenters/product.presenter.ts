@@ -9,6 +9,9 @@ export interface ProductResponse {
   id: string;
   name: string;
   slug: string;
+  brandId: string | null;
+  categoryId: string | null;
+  subcategoryId: string[];
   status: ProductStatus;
   createdAt: Date;
   updatedAt: Date;
@@ -23,6 +26,9 @@ export class ProductPresenter {
       id: entity.id,
       name: entity.name,
       slug: entity.slug,
+      brandId: entity.brandId ? entity.brandId.toString() : null,
+      categoryId: entity.categoryId ? entity.categoryId.toString() : null,
+      subcategoryId: (entity.subcategoryId ?? []).map((id) => id.toString()),
       status: entity.status,
       createdAt: entity.createdAt,
       updatedAt: entity.updatedAt,

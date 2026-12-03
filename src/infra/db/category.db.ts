@@ -31,11 +31,11 @@ const CategoryDB = new Schema<CategoryDocument>(
   { timestamps: true },
 );
 applySlugify(CategoryDB, "name");
+// The category's products are exposed through a `products` virtual (populated on demand).
 applyVirtual({
   schema: CategoryDB,
   ref: "Product",
   foreign: "categoryId",
-  as: "productList",
 });
 // CategorySchema.virtual("subcategories", {
 //   ref: "SubCategory",

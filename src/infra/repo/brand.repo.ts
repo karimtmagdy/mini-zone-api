@@ -19,8 +19,7 @@ export class BrandRepo implements BrandImplement {
   }
 
   async findById(id: string): Promise<BrandEntity | null> {
-    const doc = await this.db.findById(id);
-    // .populate("productList");
+    const doc = await this.db.findById(id).populate("products");
     if (!doc) return null;
     return BrandMapper.toDomain(doc.toObject());
   }
@@ -48,7 +47,9 @@ export class BrandRepo implements BrandImplement {
     id: string,
     item: UpdateBrandInput,
   ): Promise<BrandEntity | null> {
-    const doc = await this.db.findByIdAndUpdate(id, item, { new: true });
+    const doc = await this.db
+      .findByIdAndUpdate(id, item, { new: true })
+      .populate("products");
     if (!doc) return null;
     return BrandMapper.toDomain(doc.toObject());
   }
@@ -59,11 +60,9 @@ export class BrandRepo implements BrandImplement {
     const entity = BrandMapper.toDomain(doc.toObject());
     entity.archive();
     if (entity.status !== "archive") entity.transition("archive");
-    const updated = await this.db.findByIdAndUpdate(
-      id,
-      BrandMapper.toPersistence(entity),
-      { new: true },
-    );
+    const updated = await this.db
+      .findByIdAndUpdate(id, BrandMapper.toPersistence(entity), { new: true })
+      .populate("products");
     if (!updated) return null;
     return BrandMapper.toDomain(updated.toObject());
   }
@@ -74,17 +73,15 @@ export class BrandRepo implements BrandImplement {
     const entity = BrandMapper.toDomain(doc.toObject());
     entity.unarchive();
     if (entity.status !== "active") entity.transition("active");
-    const updated = await this.db.findByIdAndUpdate(
-      id,
-      BrandMapper.toPersistence(entity),
-      { new: true },
-    );
+    const updated = await this.db
+      .findByIdAndUpdate(id, BrandMapper.toPersistence(entity), { new: true })
+      .populate("products");
     if (!updated) return null;
     return BrandMapper.toDomain(updated.toObject());
   }
 
   async delete(id: string): Promise<BrandEntity | null> {
-    const doc = await this.db.findByIdAndDelete(id);
+    const doc = await this.db.findByIdAndDelete(id).populate("products");
     if (!doc) return null;
     return BrandMapper.toDomain(doc.toObject());
   }
@@ -113,7 +110,7 @@ export class BrandRepo implements BrandImplement {
           "createdAt",
           "updatedAt",
         ],
-        // populate: ["productList"],
+        populate: ["products"],
         searchMode: "regex",
         searchFields: ["name", "slug"],
         defaultSort: "-createdAt",

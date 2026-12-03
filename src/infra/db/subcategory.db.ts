@@ -34,11 +34,11 @@ const SubcategoryDB = new Schema<SubCategoryDocument>(
   { timestamps: true },
 );
 applySlugify(SubcategoryDB, "name");
+// The subcategory's products are exposed through a `products` virtual (populated on demand).
 applyVirtual({
   schema: SubcategoryDB,
   ref: "Product",
   foreign: "subcategoryId",
-  as: "productList",
 });
 SubcategoryDB.index({ name: "text" });
 // SubcategoryDB.index({ archivedAt: 1 }, { expireAfterSeconds: 90 * 24 * 60 * 60 }); // 90 days

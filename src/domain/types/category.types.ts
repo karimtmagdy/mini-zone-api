@@ -14,10 +14,11 @@ export const CATEGORY_STATUS = getStatus(CATEGORY_TRANSITIONS);
 export interface CategoryFields {
   name: string;
   readonly slug: string;
-  readonly products: number;
 }
 
 export interface CategoryProps extends CategoryFields {
+  /** Number of products linked to this category (derived from the `products` virtual). */
+  readonly products: number;
   status: CategoryStatus;
   isArchived: boolean;
   archivedAt: Date | null;
@@ -25,6 +26,8 @@ export interface CategoryProps extends CategoryFields {
 
 export interface CategoryDocument extends CategoryFields {
   readonly _id: Types.ObjectId;
+  /** Populated virtual — products whose `categoryId` points back to this category. */
+  products?: readonly unknown[];
   status: CategoryStatus;
   isArchived: boolean;
   archivedAt: Date | null;

@@ -21,7 +21,6 @@ export class ProductRepo implements ProductImplement {
 
   async findById(id: string): Promise<ProductEntity | null> {
     const doc = await this.db.findById(id);
-    // .populate("productList");
     if (!doc) return null;
     return ProductMapper.toDomain(doc.toObject());
   }

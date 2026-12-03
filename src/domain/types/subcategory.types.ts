@@ -18,6 +18,8 @@ export interface SubcategoryFields {
 }
 
 export interface SubcategoryProps extends SubcategoryFields {
+  /** Number of products linked to this subcategory (derived from the `products` virtual). */
+  readonly products: number;
   status: SubcategoryStatus;
   isArchived: boolean;
   archivedAt: Date | null;
@@ -25,6 +27,8 @@ export interface SubcategoryProps extends SubcategoryFields {
 
 export interface SubCategoryDocument extends SubcategoryFields {
   readonly _id: Types.ObjectId;
+  /** Populated virtual — products whose `subcategoryId` points back to this subcategory. */
+  products?: readonly unknown[];
   status: SubcategoryStatus;
   isArchived: boolean;
   archivedAt: Date | null;

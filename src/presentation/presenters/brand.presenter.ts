@@ -5,6 +5,7 @@ export interface BrandResponse {
   id: string;
   name: string;
   slug: string;
+  products: number;
   status: BrandStatus;
   createdAt: Date;
   updatedAt: Date;
@@ -18,6 +19,7 @@ export class BrandPresenter {
       id: entity.id,
       name: entity.name,
       slug: entity.slug,
+      products: entity.products,
       status: entity.status,
       createdAt: entity.createdAt,
       updatedAt: entity.updatedAt,
