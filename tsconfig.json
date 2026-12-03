@@ -28,8 +28,8 @@
       "./src/app/dto/**/*"
     ]
   },
-  "include": ["src/**/*", "api/**/*","**/*.d.ts"],
-  "exclude": ["node_modules", "dist", ".vercel"]
+  "include": ["src/**/*", "api/**/*", "**/*.d.ts"],
+  "exclude": ["node_modules", "dist", ".vercel", "**/*.test.ts", "**/*.spec.ts"]
 }
 // "exec": "tsx ./src/server.ts"
 

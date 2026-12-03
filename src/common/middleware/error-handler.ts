@@ -6,6 +6,8 @@ import type {
 } from "express";
 import { AppError } from "../api/api-error";
 import mongoose from "mongoose";
+import { z } from "zod/v4";
+import { formatZodErrors } from "./format-zod";
 
 export const errorHandler: ErrorRequestHandler = (
   error,
@@ -17,6 +19,14 @@ export const errorHandler: ErrorRequestHandler = (
     res.status(error.statusCode).json({
       status: error.status,
       message: error.message,
+    });
+    return;
+  }
+  if (error instanceof z.ZodError) {
+    res.status(400).json({
+      status: "fail",
+      message: "validation failed",
+      err: formatZodErrors(error),
     });
     return;
   }

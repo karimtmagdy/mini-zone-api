@@ -2,7 +2,7 @@ import { Express } from "express";
 import brandRouter from "./brand.routes";
 import categoryRouter from "./category.routes";
 // import customerRouter from "./customer.routes";
-// import subcategoryRouter from "./subcategory.routes";
+import subcategoryRouter from "./subcategory.routes";
 import productRouter from "./product.routes";
 // import variantRouter from "./variants.routes";
 // import inventoryRouter from "./inventory.routes";
@@ -23,7 +23,7 @@ const publicRoutes: Route[] = [
   brandRouter,
   categoryRouter,
   // customerRouter,
-  // subcategoryRouter,
+  subcategoryRouter,
   productRouter,
   // variantRouter,
   // inventoryRouter,
