@@ -1,44 +1,5 @@
 import { Schema, model } from "mongoose";
-import {
-  IBaseArchived,
-  IBaseMetaData,
-  IBaseStatus,
-  Identifiable,
-  Timestamped,
-} from "@/types";
-import { getStatus } from "@/common/generator/transitions";
-
-export const VARIANT_TRANSITIONS = {
-  active: ["inactive"],
-  inactive: ["active"],
-} as const;
-
-export const VARIANT_STATUS = getStatus(VARIANT_TRANSITIONS);
-export type TVariantStatus = (typeof VARIANT_STATUS)[number];
-
-export interface IVariantFields {
-  finalPrice: number;
-  price: number;
-  stock: number;
-  colors: IColor[];
-  highlights: string[];
-  specification: ISpecGroup[];
-}
-export interface IVariant
-  extends IVariantFields, IBaseStatus<TVariantStatus>, IBaseArchived {}
-
-export type VariantDoc = IBaseMetaData &
-  IVariantFields &
-  IBaseStatus<TVariantStatus> &
-  IBaseArchived;
-
-export interface VariantRoute
-  extends
-    Identifiable,
-    Timestamped,
-    IVariantFields,
-    IBaseStatus<TVariantStatus>,
-    IBaseArchived {}
+import { VARIANT_STATUS, VariantDocument } from "@/domain/types/variant.types";
 
 export interface IColor {
   name: string;
@@ -79,7 +40,7 @@ const SpecGroupDB = new Schema<ISpecGroup>(
   { _id: false },
 );
 
-export const VariantDB = new Schema<VariantDoc>(
+const VariantDB = new Schema<VariantDocument>(
   {
     // costPrice: { type: Number, default: 0, min: 0 },
     price: {
@@ -89,16 +50,17 @@ export const VariantDB = new Schema<VariantDoc>(
     },
     finalPrice: { type: Number, default: 0, min: 0 },
     stock: { type: Number, default: 0, min: 0 },
-    colors: { type: [ColorDB], default: [] },
-    highlights: { type: [String], default: [] },
-    specification: { type: [SpecGroupDB], default: [] },
+    // colors: { type: [ColorDB], default: [] },
+    // highlights: { type: [String], default: [] },
+    // specification: { type: [SpecGroupDB], default: [] },
     status: {
       type: String,
       enum: { values: VARIANT_STATUS, message: "{VALUE} is not supported" },
-      default: "active",
+      default: "inactive",
+      index: true,
     },
   },
   { timestamps: true },
 );
 
-export const variantDB = model<VariantDoc>("Variant", VariantDB);
+export const variantDB = model<VariantDocument>("Variant", VariantDB);

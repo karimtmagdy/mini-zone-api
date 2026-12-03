@@ -10,7 +10,7 @@ export class CategoryMapper {
     const data: SubcategoryProps = {
       name: doc.name,
       slug: doc.slug,
-      categoryId: doc.categoryId,
+      categoryIds: doc.categoryIds,
       status: doc.status,
       isArchived: doc.isArchived,
       archivedAt: doc.archivedAt,
