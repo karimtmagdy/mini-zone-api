@@ -4,3 +4,5 @@
 /dist/
 /docs/
 /scripts/
+/src/@types/env.d.ts
+/vercel.json
