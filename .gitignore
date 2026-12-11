@@ -4,5 +4,8 @@
 /dist/
 /docs/
 /scripts/
+/coverage/
 /src/@types/env.d.ts
 /vercel.json
+!.env.*
+**/*.test.ts
