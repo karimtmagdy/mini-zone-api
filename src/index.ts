@@ -1,5 +1,5 @@
 import "./alias";
-import "@/env";
+import "./env";
 import { AppConfig } from "@/infra/config/app-config";
 import express, { type Express } from "express";
 // import { errorHandler } from "./domain/common/middleware/error-handler";
