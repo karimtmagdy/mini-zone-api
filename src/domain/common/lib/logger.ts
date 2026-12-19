@@ -7,6 +7,17 @@ const isDev = process.env.NODE_ENV === "development";
 const pinoInstance = pino({
   // Logging level: debug in development to show everything, info in production to show only important info
   level: isDev ? "debug" : "info",
+  // Never write credentials to logs (Vercel logs are visible in the dashboard)
+  redact: {
+    paths: [
+      "req.headers.cookie",
+      "req.headers.authorization",
+      'req.headers["x-vercel-oidc-token"]',
+      'req.headers["x-vercel-proxy-signature"]',
+      'res.headers["set-cookie"]',
+    ],
+    censor: "[REDACTED]",
+  },
   ...(isDev
     ? {
         transport: {
