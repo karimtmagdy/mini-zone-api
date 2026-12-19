@@ -1,4 +1,4 @@
-// import "./_alias";
+import "./_alias";
 import "./env";
 import { AppConfig } from "./infra/config/app-config";
 import express, { type Express } from "express";
@@ -11,6 +11,7 @@ AppConfig(app);
 app.get("/", (_req, res) => {
   res.json({ status: "success", message: "welcome to vercel" });
 });
+
 
 // setupRoutes(app);
 // app.use(errorHandler);
