@@ -1,8 +1,11 @@
-import "@/env";
+import path from "node:path";
+import dotenv from "dotenv";
+
 import "@/processes";
 import { logger } from "@/domain/common/lib/logger";
 import app from "@/index";
 import { connectDB } from "@/infra/config/db";
+dotenv.config({ path: path.resolve(process.cwd(), ".env") });
 
 void (async () => {
   try {
