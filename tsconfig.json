@@ -5,7 +5,7 @@
     "rootDir": ".",
     "outDir": "./dist",
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
     },
 
     // Environment Settings
@@ -19,7 +19,7 @@
     "typeRoots": [
       "./node_modules/@types",
       "./src/@types",
-      "./src/domain/types"
+      "./src/domain/types",
     ],
 
     // Outputs
@@ -50,11 +50,15 @@
     "noImplicitReturns": true,
     "noImplicitOverride": true,
     "noUnusedParameters": true,
-    "noFallthroughCasesInSwitch": true
+    "noFallthroughCasesInSwitch": true,
     // Deferred until existing violations are reviewed and fixed:
     // "noUnusedLocals": true,
     // "noPropertyAccessFromIndexSignature": true,
   },
+  "plugins": [
+    { "transform": "typescript-transform-paths" },
+    { "transform": "typescript-transform-paths", "afterDeclarations": true },
+  ],
   "include": ["src/**/*.ts", "src/**/*.d.ts", "api/index.ts"],
-  "exclude": ["node_modules", "dist", ".vercel", "**/*.test.ts"]
+  "exclude": ["node_modules", "dist", ".vercel", "**/*.test.ts"],
 }

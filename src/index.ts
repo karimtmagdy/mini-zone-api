@@ -9,7 +9,7 @@ const app = express();
 AppConfig(app);
 
 app.get("/", (_req, res) => {
-  res.json({ status: "success", message: "welcome to vercel" });
+  res.json({ status: "success", message: "welcome to vercel test" });
 });
 
 
