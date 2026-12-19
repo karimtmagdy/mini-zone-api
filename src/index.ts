@@ -1,4 +1,4 @@
-// import "./_alias";
+import "./alias";
 import "@/env";
 import { AppConfig } from "@/infra/config/app-config";
 import express, { type Express } from "express";
