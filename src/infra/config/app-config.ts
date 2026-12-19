@@ -1,6 +1,6 @@
 import cookieParser from "cookie-parser";
 import express, { type Express } from "express";
-import { httpLogger } from "../../domain/common/lib/logger";
+import { httpLogger } from "@/domain/common/lib/logger";
 import { corsOption } from "./cors-option";
 
 export const AppConfig = (app: Express) => {
