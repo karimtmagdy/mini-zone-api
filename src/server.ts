@@ -1,8 +1,8 @@
-import "@/env";
-import "@/processes";
-import { logger } from "@/domain/common/lib/logger";
-import { app } from "@/index";
-import { connectDB } from "@/infra/config/db";
+import "./env";
+import "./processes";
+import { logger } from "./domain/common/lib/logger";
+import app from "./index";
+import { connectDB } from "./infra/config/db";
 
 void (async () => {
   try {
